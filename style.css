@@ -194,40 +194,41 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .hub-mid > .node { width: 100%; }
 .node { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .node-k { font-family: var(--mono); font-size: .76rem; color: var(--muted); }
-.pills { list-style: none; margin: 10px 0 0; padding: 0; }
-.pills li { padding: 9px 0; font-size: 1rem; }
-.pills li + li { border-top: 1px solid var(--line); }
+.pills { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 4px; font-family: var(--mono); font-size: .86rem; line-height: 1.6; }
+.pills li { white-space: nowrap; }
+.pills li:not(:last-child)::after { content: "·"; margin: 0 .6em; color: var(--muted); }
+.n-core .pills, .n-state .pills { justify-content: center; }
 .node-note { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 .n-agent { grid-column: 1; }
 .n-tools { grid-column: 5; }
 .n-core { min-height: var(--core-h); display: grid; align-content: center; text-align: center; border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
 .core-logo { font-weight: 500; font-size: 1.5rem; letter-spacing: .22em; line-height: 1; }
 .core-sub { margin-top: 12px; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
-.core-state { display: none; }
 .n-state { text-align: center; }
 
-/* wires with a moving pulse */
+/* wires */
 .wire { position: relative; }
 .w-left, .w-right { height: 1px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
 .w-down { width: 1px; height: 56px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
 .w-left { grid-column: 2; margin-top: calc(var(--core-h) / 2); }
 .w-right { grid-column: 4; margin-top: calc(var(--core-h) / 2); }
-.wire i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); top: -3px; left: 0; animation: pulseX 2.8s ease-in-out infinite; }
-.w-right i { animation-delay: 1.4s; }
-.w-down i { top: 0; left: -3px; animation: pulseY 2.8s ease-in-out infinite .7s; }
-@keyframes pulseX { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
-@keyframes pulseY { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 7px); opacity: 0; } }
 
 @media (max-width: 900px) {
-  .hub { grid-template-columns: minmax(0, 1fr); }
-  .n-agent, .hub-mid, .n-tools, .w-left, .w-right { grid-column: 1; }
-  .w-left, .w-right { width: 1px; height: 40px; margin-top: 0; justify-self: center; }
-  .w-left i, .w-right i { top: 0; left: -3px; animation-name: pulseY; }
-  .n-state, .w-down { display: none; }
-  .core-state { display: block; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "agent agent" "wl wl" "core core" "fork fork" "tools state"; column-gap: 12px; align-items: stretch; }
+  .hub-mid { display: contents; }
+  .n-agent { grid-area: agent; }
+  .w-left { grid-area: wl; width: 1px; height: 40px; margin-top: 0; justify-self: center; }
+  .n-core { grid-area: core; }
+  .w-down { display: none; }
+  /* fork: one line down from Varlin, splitting to Tools and State */
+  .w-right { grid-area: fork; height: 40px; margin-top: 0; background: none; }
+  .w-right::before { content: ""; position: absolute; left: 50%; top: 0; height: 20px; border-left: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+  .w-right::after { content: ""; position: absolute; left: 25%; right: 25%; top: 20px; height: 20px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-bottom: 0; }
+  .n-tools { grid-area: tools; }
+  .n-state { grid-area: state; text-align: left; }
+  .n-state .pills { justify-content: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .v-shadow .sh-row span, .v-shadow .sh-row b, .v-shadow .verdict { opacity: 1; }
-  .wire i { animation: none; opacity: 0; }
 }
