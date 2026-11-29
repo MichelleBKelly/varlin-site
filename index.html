@@ -113,7 +113,7 @@
         </article>
         <article class="layer" style="--i:2">
           <div class="layer-text"><h3>Shadow</h3><p>Prove it next to your agent on real traffic. Goes live only when you promote it.</p></div>
-          <div class="v v-shadow" aria-hidden="true"><p>agent · live</p><div class="lane"><i></i></div><p>compiled · shadow, no writes</p><div class="lane ghost"><i></i></div><span class="verdict">match</span></div>
+          <div class="v v-shadow" aria-hidden="true"><div class="sh-head"><p>agent · live</p><p>compiled · shadow</p></div><div class="sh-row" style="--n:0"><span class="a">get_order</span><b>=</b><span class="c">get_order</span></div><div class="sh-row" style="--n:1"><span class="a">issue_refund</span><b>=</b><span class="c">issue_refund</span></div><div class="sh-row" style="--n:2"><span class="a">send_email</span><b>=</b><span class="c">send_email</span></div><span class="verdict">match · 0 writes</span></div>
         </article>
         <article class="layer" style="--i:3">
           <div class="layer-text"><h3>Execute</h3><p>Skip the agent's planning on routine requests.</p></div>
@@ -153,10 +153,18 @@
           <ul class="pills"><li>OpenAI</li><li>Anthropic</li><li>LangGraph</li><li>LangChain</li><li>Any Python function</li></ul>
         </div>
         <div class="wire w-left"><i></i></div>
-        <div class="node n-core">
-          <p class="core-logo">V<span class="lam">V</span>RLIN</p>
-          <p class="core-sub">routes, compiles, guards</p>
-          <div class="core-state">
+        <div class="hub-mid">
+          <div class="node n-core">
+            <p class="core-logo">V<span class="lam">V</span>RLIN</p>
+            <p class="core-sub">routes, compiles, guards</p>
+            <div class="core-state">
+              <p class="node-k">State</p>
+              <ul class="pills"><li>SQLite</li><li>Postgres</li></ul>
+              <p class="node-note">Postgres for several servers</p>
+            </div>
+          </div>
+          <div class="wire w-down"><i></i></div>
+          <div class="node n-state">
             <p class="node-k">State</p>
             <ul class="pills"><li>SQLite</li><li>Postgres</li></ul>
             <p class="node-note">Postgres for several servers</p>
@@ -166,12 +174,6 @@
         <div class="node n-tools">
           <p class="node-k">Tools</p>
           <ul class="pills"><li>Python functions</li><li>REST endpoints</li></ul>
-        </div>
-        <div class="wire w-down"><i></i></div>
-        <div class="node n-state">
-          <p class="node-k">State</p>
-          <ul class="pills"><li>SQLite</li><li>Postgres</li></ul>
-          <p class="node-note">Postgres for several servers</p>
         </div>
       </div>
     </section>
