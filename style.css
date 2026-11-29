@@ -172,3 +172,30 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
   .v-execute .lane i { width: 100%; }
   .v-guard .dot.a { left: 94%; opacity: 1; }
 }
+
+/* Shadow step: both lanes run together; the compiled one is dashed (no writes) */
+.v-shadow { display: grid; align-content: center; gap: 8px; }
+.v-shadow p { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.v-shadow .lane { height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; margin-bottom: 14px; }
+.v-shadow .lane i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--ink); animation: fillPair 6s ease-in-out infinite; }
+.v-shadow .lane.ghost i { background: transparent; border: 1px dashed color-mix(in srgb, var(--ink) 70%, transparent); }
+.v-shadow .verdict { position: absolute; right: 22px; bottom: 16px; font-family: var(--mono); font-size: .72rem; padding: 3px 9px; border: 1px solid var(--ink); border-radius: 99px; opacity: 0; animation: verdict 6s ease infinite; }
+@keyframes fillPair { 0% { width: 0; opacity: 1; } 60%, 90% { width: 100%; opacity: 1; } 98%, 100% { width: 100%; opacity: 0; } }
+@keyframes verdict { 0%, 60% { opacity: 0; } 68%, 90% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+/* Works-with ticker */
+.ticker { width: min(760px, 100%); margin-top: 64px; }
+.ticker-label { font-family: var(--mono); font-size: .76rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.ticker-window { display: flex; margin-top: 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ticker-track { list-style: none; margin: 0; padding: 0; display: flex; flex: none; gap: 10px; padding-right: 10px; animation: ticker 28s linear infinite; }
+.ticker-track li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; font-size: .95rem; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.ticker-window:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .v-shadow .lane i { width: 100%; }
+  .v-shadow .verdict { opacity: 1; }
+  .ticker-track { animation: none; flex-wrap: wrap; justify-content: center; }
+  .ticker-track[aria-hidden="true"] { display: none; }
+  .ticker-window { -webkit-mask-image: none; mask-image: none; justify-content: center; }
+}
