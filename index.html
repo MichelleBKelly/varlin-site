@@ -72,13 +72,6 @@
         <a class="btn primary" href="#diagnostic">Request a Free Trace Diagnostic</a>
         <a class="btn ghost" href="#how">How It Works</a>
       </div>
-      <div class="ticker" aria-label="Works with">
-        <p class="ticker-label">Works with</p>
-        <div class="ticker-window">
-          <ul class="ticker-track"><li>OpenAI</li><li>Anthropic</li><li>LangGraph</li><li>LangChain</li><li>REST tools</li><li>Custom agents</li><li>SQLite</li><li>Postgres</li></ul>
-          <ul class="ticker-track" aria-hidden="true"><li>OpenAI</li><li>Anthropic</li><li>LangGraph</li><li>LangChain</li><li>REST tools</li><li>Custom agents</li><li>SQLite</li><li>Postgres</li></ul>
-        </div>
-      </div>
     </section>
 
     <section class="container" id="problem">
@@ -150,6 +143,33 @@
         </article>
       </div>
       <p class="footnote">Per completed request on a simulated support desk, using real Claude models with mock backends. Compiling four workflows cost $0.11 once and paid for itself after 6 requests. Not yet measured on customer production traffic.</p>
+    </section>
+
+    <section class="container" id="integrate">
+      <h2>Drops in front of the agent you already have.</h2>
+      <div class="int">
+        <ol class="int-steps">
+          <li><span>1</span><div><h3>Wrap your tools</h3><p>Same functions, same signatures. Now traced, with idempotent writes.</p></div></li>
+          <li><span>2</span><div><h3>Hand them to your agent</h3><p>No rewrite. Your agent keeps its prompt and framework.</p></div></li>
+          <li><span>3</span><div><h3>Route requests through Varlin</h3><p>It learns repeated workflows in the background, in shadow.</p></div></li>
+        </ol>
+        <figure class="code">
+          <figcaption>varlin_setup.py</figcaption>
+<pre><code><span class="k">from</span> varlin <span class="k">import</span> Varlin
+<span class="k">from</span> varlin.adapters <span class="k">import</span> OpenAIAgent
+
+vr = Varlin(name=<span class="s">"support"</span>, tools=[get_order, issue_refund, send_email],
+            system_prompt=PROMPT)
+agent = OpenAIAgent(client, <span class="s">"gpt-4.1"</span>, PROMPT, vr.tools)
+
+reply = vr.handle(text, agent=agent, request_id=ticket_id).message</code></pre>
+        </figure>
+      </div>
+      <dl class="compat">
+        <div><dt>Agents</dt><dd>OpenAI, Anthropic, LangGraph and LangChain, or any Python function</dd></div>
+        <div><dt>Tools</dt><dd>Python functions or REST endpoints</dd></div>
+        <div><dt>State</dt><dd>SQLite, or Postgres for several servers</dd></div>
+      </dl>
     </section>
 
     <section class="container" id="diagnostic">
