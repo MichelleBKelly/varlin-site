@@ -7,25 +7,25 @@
 <meta name="theme-color" content="#080a0f">
 
 <title>Varlin | Guarded, Human-Approved Python for AI Agents</title>
-<meta name="description" content="Varlin turns repetitive production AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning.">
+<meta name="description" content="Varlin compiles repetitive AI agent workflows into human-approved Python with pre-write guards and buffered writes. Routine cases run fast; edge cases hand back to the LLM.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://varlin.dev/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Varlin">
 <meta property="og:title" content="Varlin | Guarded, Human-Approved Python for AI Agents">
-<meta property="og:description" content="Varlin turns repetitive production AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning.">
+<meta property="og:description" content="Varlin compiles repetitive AI agent workflows into human-approved Python with pre-write guards and buffered writes. Routine cases run fast; edge cases hand back to the LLM.">
 <meta property="og:url" content="https://varlin.dev/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Varlin | Guarded, Human-Approved Python for AI Agents">
-<meta name="twitter:description" content="Varlin turns repetitive production AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning.">
+<meta name="twitter:description" content="Varlin compiles repetitive AI agent workflows into human-approved Python with pre-write guards and buffered writes. Routine cases run fast; edge cases hand back to the LLM.">
 
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
       "name": "Varlin",
       "url": "https://varlin.dev/",
       "email": "hello@varlin.dev",
-      "description": "Varlin turns repetitive production AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning. Early preview."
+      "description": "Varlin compiles repetitive AI agent workflows into human-approved Python with pre-write guards and buffered writes, and hands edge cases back to the LLM."
     },
     {
       "@type": "WebSite",
@@ -67,7 +67,27 @@
 
     <section class="hero container">
       <h1>Your agents shouldn't re-plan the same workflow on every run.</h1>
-      <p class="lede">Varlin turns repeat agent workflows into fast, approved code.</p>
+      <p class="lede">Varlin watches your agent's repetitive workflows and compiles the recurring paths into Python you approve. Routine cases run fast as code, with guards checked before any write. Edge cases go back to the LLM, which keeps what was already read; anything not yet committed is dropped.</p>
+
+      <div class="results" aria-label="Live test results per completed request">
+        <div class="result">
+          <p class="r-big">3.9×</p>
+          <p class="r-what">faster</p>
+          <p class="r-from">4.19 s → 1.06 s</p>
+        </div>
+        <div class="result">
+          <p class="r-big">14×</p>
+          <p class="r-what">fewer tokens</p>
+          <p class="r-from">8,474 → 616</p>
+        </div>
+        <div class="result">
+          <p class="r-big">~277×</p>
+          <p class="r-what">cheaper</p>
+          <p class="r-from">$0.0194 → $0.00007</p>
+        </div>
+      </div>
+      <p class="results-note">Live test on a simulated support desk: real Claude models, mock backends, measured per completed request. Compiling four workflows cost $0.11 once and paid for itself after 6 requests. Not yet measured on customer production traffic.</p>
+
       <div class="cta">
         <a class="btn primary" href="#diagnostic">Request a Free Trace Diagnostic</a>
         <a class="btn ghost" href="#how">How It Works</a>
@@ -86,7 +106,7 @@
         <div class="card pains">
           <div class="pain">
             <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div><h3>Compounding Latency</h3><p>Routine tasks take 20+ seconds.</p></div>
+            <div><h3>Compounding Latency</h3><p>Every step waits on another model call.</p></div>
           </div>
           <div class="pain">
             <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span>
@@ -101,23 +121,95 @@
     </section>
 
     <section class="container" id="how">
-      <h2>Learn it once. Run it fast forever.</h2>
+      <h2>Shadow first. Promote only what's proven.</h2>
+      <p class="intro">Each workflow moves through five stages. A person decides when it goes live.</p>
       <div class="stack">
         <article class="layer" style="--i:0">
-          <div class="layer-text"><h3>Observe</h3><p>Watch real runs.</p></div>
+          <div class="layer-text">
+            <p class="kicker">01 · Cold</p>
+            <h3>Trace</h3>
+            <p>Varlin records real runs: tool calls, inputs, outputs. Your agent works exactly as before.</p>
+          </div>
           <div class="v v-observe" aria-hidden="true"><i style="--w:82%;--n:0"></i><i style="--w:64%;--n:1"></i><i style="--w:90%;--n:2"></i><i style="--w:48%;--n:3"></i><i style="--w:72%;--n:4"></i><i style="--w:58%;--n:5"></i></div>
         </article>
         <article class="layer" style="--i:1">
-          <div class="layer-text"><h3>Compile</h3><p>Turn repeated steps into code you approve.</p></div>
+          <div class="layer-text">
+            <p class="kicker">02 · Learn</p>
+            <h3>Compile, lint, replay</h3>
+            <p>Recurring paths become plain Python with pre-write guards. Lint rules check it, then it replays against recorded traces.</p>
+          </div>
           <div class="v v-compile" aria-hidden="true"><div class="blocks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><span class="out"></span></div>
         </article>
         <article class="layer" style="--i:2">
-          <div class="layer-text"><h3>Execute</h3><p>Skip the LLM on routine requests.</p></div>
-          <div class="v v-execute" aria-hidden="true"><p>agent loop</p><div class="lane slow"><i></i></div><p>compiled</p><div class="lane fast"><i></i></div></div>
+          <div class="layer-text">
+            <p class="kicker">03 · Shadow</p>
+            <h3>Compare on real traffic</h3>
+            <p>The compiled path runs alongside the agent on live requests. Results are compared. Its writes are never applied.</p>
+          </div>
+          <div class="v v-shadow" aria-hidden="true"><p>agent · live</p><div class="lane"><i></i></div><p>compiled · shadow, no writes</p><div class="lane ghost"><i></i></div><span class="verdict">match</span></div>
         </article>
         <article class="layer" style="--i:3">
-          <div class="layer-text"><h3>Safety Net</h3><p>Anything unexpected goes back to the LLM.</p></div>
-          <div class="v v-guard" aria-hidden="true"><span class="lane-main"></span><span class="lane-fb"></span><span class="gate"></span><span class="dot a"></span><span class="dot b"></span><span class="lbl">LLM</span></div>
+          <div class="layer-text">
+            <p class="kicker">04 · Active</p>
+            <h3>Promote gradually</h3>
+            <p>A person approves it, then you roll it out by percentage. A kill switch is always available, and it auto-disables if hand-backs spike.</p>
+          </div>
+          <div class="v v-execute" aria-hidden="true"><p>agent loop</p><div class="lane slow"><i></i></div><p>compiled</p><div class="lane fast"><i></i></div></div>
+        </article>
+        <article class="layer" style="--i:4">
+          <div class="layer-text">
+            <p class="kicker">05 · Deopt</p>
+            <h3>Hand back safely</h3>
+            <p>On anything unexpected, the write buffer is discarded and the agent takes over, keeping the reads already done.</p>
+          </div>
+          <div class="v v-guard" aria-hidden="true"><span class="lane-main"></span><span class="lane-fb"></span><span class="gate"></span><span class="dot a"></span><span class="dot b"></span><span class="lbl">agent</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="safety">
+      <h2>Nothing writes until the checks pass.</h2>
+      <div class="grid-4">
+        <article class="card safe">
+          <h3>Buffered writes</h3>
+          <p>Compiled code stages its writes. They commit only after every guard passes. A hand-back drops them.</p>
+        </article>
+        <article class="card safe">
+          <h3>Explicit commit points</h3>
+          <p>A write that must happen mid-path goes through <code>ctx.write_now</code> with an idempotency key, so a retry can't apply it twice.</p>
+        </article>
+        <article class="card safe">
+          <h3>Approval tied to code</h3>
+          <p>Lint rules run first. A person approves a specific code hash, and only that code can go live.</p>
+        </article>
+        <article class="card safe">
+          <h3>Kill switch</h3>
+          <p>Turn a workflow off at any time. It also turns itself off if hand-backs spike.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="status">
+      <h2>Where Varlin is today</h2>
+      <div class="status-grid">
+        <article class="card">
+          <h3>Works with</h3>
+          <ul class="chips">
+            <li>OpenAI</li><li>Anthropic</li><li>LangGraph</li><li>REST tools</li><li>Custom agent functions</li>
+          </ul>
+          <h3 class="sub">State</h3>
+          <ul class="chips">
+            <li>SQLite</li><li>Postgres</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Built for early pilots</h3>
+          <p class="status-copy">It hasn't been tested on real customer production traffic yet. That's what the pilots are for.</p>
+          <ol class="next">
+            <li><span>1</span>Shadow pilot on your traffic, with no live writes</li>
+            <li><span>2</span>Gradual promotion of the workflows that match</li>
+            <li><span>3</span>General release</li>
+          </ol>
         </article>
       </div>
     </section>
@@ -138,7 +230,7 @@
           <p class="cite">ReTrace, arXiv:2611.14492</p>
         </article>
       </div>
-      <p class="footnote">Published benchmark results, not production guarantees.</p>
+      <p class="footnote">Published third-party benchmark results, not Varlin measurements or production guarantees.</p>
     </section>
 
     <section class="container" id="diagnostic">
@@ -147,7 +239,8 @@
           <h2>Start with a Free Trace Diagnostic</h2>
           <ul class="dx-steps">
             <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span><p>Send 5–10 staging traces. No customer data needed.</p></li>
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><p>Get a 1-page savings report.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><p>Get a 1-page report on which workflows repeat and what they cost.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p>If it's a fit, run a shadow pilot. Nothing goes live without your approval.</p></li>
           </ul>
         </div>
 
@@ -180,6 +273,6 @@
 
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

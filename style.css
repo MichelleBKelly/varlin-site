@@ -48,10 +48,18 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 
 /* Hero */
 .hero { min-height: calc(100svh - 96px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: clamp(40px, 8vw, 96px); }
-.hero-beta { margin-bottom: 24px; color: var(--muted); font-size: .95rem; }
-.hero h1 { max-width: 17ch; }
-.lede { margin-top: 28px; max-width: 40ch; font-size: clamp(1.2rem, 2vw, 1.45rem); color: var(--ink); }
+.hero-beta { margin-bottom: 24px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+.hero h1 { max-width: 17ch; font-size: clamp(2.4rem, 6vw, 4.6rem); }
+.lede { margin-top: 28px; max-width: 54ch; font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: color-mix(in srgb, var(--ink) 92%, transparent); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+
+/* Hero results */
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(760px, 100%); margin-top: 44px; }
+.result { padding: 22px 16px; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--bg) 85%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.r-big { font-size: clamp(2.2rem, 4.6vw, 3.2rem); font-weight: 500; line-height: 1; letter-spacing: -0.035em; }
+.r-what { margin-top: 6px; font-size: 1.05rem; }
+.r-from { margin-top: 10px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.results-note { margin-top: 16px; max-width: 66ch; font-size: .88rem; color: var(--muted); }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 4px; border: 1px solid var(--ink); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: opacity .2s, background .2s; }
@@ -126,6 +134,31 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 @keyframes dotB { 0%, 34% { left: 6%; top: calc(32% - 6px); opacity: 0; } 38% { left: 10%; opacity: 1; } 56% { left: 58%; top: calc(32% - 6px); opacity: 1; } 64% { left: 58%; top: calc(74% - 6px); opacity: 1; } 90% { left: 94%; top: calc(74% - 6px); opacity: 1; } 96%, 100% { left: 94%; top: calc(74% - 6px); opacity: 0; } }
 @keyframes gate { 0%, 55% { background: color-mix(in srgb, var(--ink) 45%, transparent); } 58%, 63% { background: var(--ink); } 68%, 100% { background: color-mix(in srgb, var(--ink) 45%, transparent); } }
 
+/* shadow: both lanes run together, the compiled one is ghosted (no writes) */
+.v-shadow { display: grid; align-content: center; gap: 8px; }
+.v-shadow p { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.v-shadow .lane { height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; margin-bottom: 14px; }
+.v-shadow .lane i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--ink); animation: fillPair 6s ease-in-out infinite; }
+.v-shadow .lane.ghost i { background: transparent; border: 1px dashed color-mix(in srgb, var(--ink) 70%, transparent); }
+.v-shadow .verdict { position: absolute; right: 22px; bottom: 16px; font-family: var(--mono); font-size: .72rem; padding: 3px 9px; border: 1px solid var(--ink); border-radius: 99px; opacity: 0; animation: verdict 6s ease infinite; }
+@keyframes fillPair { 0% { width: 0; opacity: 1; } 60%, 90% { width: 100%; opacity: 1; } 98%, 100% { width: 100%; opacity: 0; } }
+@keyframes verdict { 0%, 60% { opacity: 0; } 68%, 90% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+/* Safety */
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 44px; }
+.safe p { margin-top: 10px; font-size: 1rem; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+code { font-family: var(--mono); font-size: .88em; padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+
+/* Status */
+.status-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 44px; }
+.chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: .95rem; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.sub { margin-top: 26px; }
+.status-copy { margin-top: 10px; font-size: 1rem; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+.next { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+.next li { display: flex; align-items: center; gap: 12px; font-size: 1rem; }
+.next span { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border: 1px solid var(--line); border-radius: 50%; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+
 /* Research */
 .stat-card { display: grid; align-content: start; gap: 12px; }
 .stat { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
@@ -154,7 +187,13 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 
 /* Responsive */
 @media (max-width: 900px) {
-  .dx, .problem-grid { grid-template-columns: 1fr; }
+  .dx, .problem-grid, .status-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .results { grid-template-columns: 1fr; }
+  .result { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 14px; text-align: left; padding: 16px 18px; }
+  .r-what { margin-top: 0; }
+  .r-from { grid-column: 1 / -1; margin-top: 6px; }
 }
 @media (max-width: 760px) {
   .layer { position: static; grid-template-columns: 1fr; min-height: 0; box-shadow: none; }
@@ -169,6 +208,7 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 /* Reduced motion: show calm static states */
 @media (prefers-reduced-motion: reduce) {
   .v *, .v *::before, .v *::after { animation: none !important; }
-  .v-execute .lane i { width: 100%; }
+  .v-execute .lane i, .v-shadow .lane i { width: 100%; }
+  .v-shadow .verdict { opacity: 1; }
   .v-guard .dot.a { left: 94%; opacity: 1; }
 }
