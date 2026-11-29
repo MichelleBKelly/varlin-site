@@ -212,18 +212,25 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .w-down { width: 1px; height: 56px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
 .w-left { grid-column: 2; margin-top: calc(var(--core-h) / 2); }
 .w-right { grid-column: 4; margin-top: calc(var(--core-h) / 2); }
+.wire i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); top: -3px; left: 0; opacity: 0; animation: pulseX 2.8s ease-in-out infinite; }
+.w-right i { animation-delay: 1.4s; }
+.w-down i { top: 0; left: -3px; animation: pulseY 2.8s ease-in-out infinite .7s; }
+@keyframes pulseX { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
+@keyframes pulseY { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% - 7px); opacity: 0; } }
 
 @media (max-width: 900px) {
   .hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "agent agent" "wl wl" "core core" "fork fork" "tools state"; column-gap: 12px; align-items: stretch; }
   .hub-mid { display: contents; }
   .n-agent { grid-area: agent; }
   .w-left { grid-area: wl; width: 1px; height: 40px; margin-top: 0; justify-self: center; }
+  .w-left i { top: 0; left: -3px; animation-name: pulseY; }
   .n-core { grid-area: core; }
   .w-down { display: none; }
   /* fork: one line down from Varlin, splitting to Tools and State */
   .w-right { grid-area: fork; height: 40px; margin-top: 0; background: none; }
   .w-right::before { content: ""; position: absolute; left: 50%; top: 0; height: 20px; border-left: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
   .w-right::after { content: ""; position: absolute; left: 25%; right: 25%; top: 20px; height: 20px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-bottom: 0; }
+  .w-right i { top: 0; left: calc(50% - 3px); animation-name: pulseY; animation-duration: 1.6s; }
   .n-tools { grid-area: tools; }
   .n-state { grid-area: state; text-align: left; }
   .n-state .pills { justify-content: flex-start; }
@@ -231,4 +238,5 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 
 @media (prefers-reduced-motion: reduce) {
   .v-shadow .sh-row span, .v-shadow .sh-row b, .v-shadow .verdict { opacity: 1; }
+  .wire i { animation: none; opacity: 0; }
 }
