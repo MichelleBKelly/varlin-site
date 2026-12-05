@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080a0f">
+
+<title>Benchmark Methodology | Varlin</title>
+<meta name="description" content="How Varlin's internal benchmark was run: workflows, models, baseline, test set, measurement and limitations.">
+<link rel="canonical" href="https://varlin.dev/methodology/">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body id="top">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="top container">
+    <a class="logo" href="/" aria-label="Varlin home">
+      <span aria-hidden="true">V<span class="lam">V</span>RLIN</span>
+    </a>
+    <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+  </header>
+
+  <main class="container doc">
+    <h1>Benchmark methodology</h1>
+    <p class="intro">How the figures in the Internal benchmark section were produced. One internal run, on December 2, 2026.</p>
+
+    <h2>Workflows</h2>
+    <p>A mock customer-support shop with synthetic customers and orders. No real money or customer data was involved. Varlin compiled four workflows; three passed the shadow checks and served traffic:</p>
+    <ul>
+      <li>Refund or store credit for an order</li>
+      <li>Damage report: create a ticket, add a note, email the customer</li>
+      <li>Address change, with a confirmation email</li>
+    </ul>
+    <p>A fourth workflow (return all items) had a shadow mismatch, so it was never promoted and the agent kept serving it.</p>
+
+    <h2>Models and baseline</h2>
+    <ul>
+      <li>Baseline agent: <code>claude-sonnet-5-5</code>, with prompt caching on. The same agent ran in both arms.</li>
+      <li>Varlin's router and intent judge: <code>claude-haiku-5-5</code>, default effort.</li>
+      <li>Varlin's compiler: <code>claude-opus-5-5</code>.</li>
+    </ul>
+    <p>Both arms used the same tools and the same simulated tool latency.</p>
+
+    <h2>Test set</h2>
+    <p>300 synthetic conversations (317 requests, as some conversations had two turns). Each customer message was written by <code>claude-haiku-5-5</code> in a varied style from a scripted scenario; 49 of the 667 messages generated across the whole run failed their checks and used a template instead. The mix covered refunds, two-turn refunds, returns, damage reports, address changes, order-status questions and FAQs, plus fraud, threat and multi-intent cases that should go back to the agent. The mix was an assumption, not real traffic.</p>
+    <p>Before measurement, Varlin learned from a separate batch of conversations, compiled the workflows, scored each intent judge on 20 labelled cases (zero false accepts required), and ran shadow checks. The benchmark used lower shadow gates than Varlin's defaults (10 shadow runs instead of 50), and the benchmark operator approved the code in place of a human reviewer.</p>
+
+    <h2>Fallbacks</h2>
+    <p>36 of the 317 requests fell back from compiled code to the agent, in 36 of the 300 conversations.</p>
+
+    <h2>Measurement</h2>
+    <ul>
+      <li>Each conversation went through both arms (agent alone, and the agent behind Varlin), alternating which arm went first.</li>
+      <li>Latency: wall-clock time per request. Tool calls were delayed to simulate real tools, around a median of 150&nbsp;ms per read and 300&nbsp;ms per write.</li>
+      <li>Cost: tokens used, priced at Anthropic's list prices as checked on December 1, 2026 (per million input / output tokens: Sonnet $2 / $10, Haiku $0.10 / $0.50, Opus $4 / $20), with cache reads at 0.05× and cache writes at 1.25× the input price.</li>
+      <li>Ranges are 95% bootstrap intervals, resampling requests.</li>
+      <li>Correctness: each conversation's writes compared with the writes its scenario expected. Reply text was not graded.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Requests</th><th scope="col">Cost per request (agent / Varlin)</th><th scope="col">Cheaper</th><th scope="col">Mean time (agent / Varlin)</th><th scope="col">Faster</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Served by compiled code (99)</td><td>$0.00546 / $0.000077</td><td>70.42× (64.91–76.24)</td><td>5.34 s / 2.58 s</td><td>2.07× (1.95–2.20)</td></tr>
+          <tr><td>Fell back to the agent (36)</td><td>$0.00229 / $0.00222</td><td>1.03× (0.90–1.23)</td><td>2.63 s / 3.71 s</td><td>0.71× (slower)</td></tr>
+          <tr><td>All traffic (317)</td><td>$0.00366 / $0.00199</td><td>1.84× (1.64–2.10)</td><td>3.64 s / 3.34 s</td><td>1.09× (1.03–1.16)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tokens per request served by compiled code: 9,509 for the agent alone, 2,273 with Varlin (4.18× fewer, 4.09–4.28).</p>
+    <p>Correct writes: 300/300 conversations for the agent alone, and 300/300 with Varlin. One-time costs for this run: compiling $0.30, judge evaluation $0.0033, shadow checks $0.0095.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>One run, on one synthetic shop, with three promoted workflows and an assumed traffic mix. Not real customer traffic.</li>
+      <li>The headline 70×, ~2× and 4.2× figures cover only requests served by compiled code. They exclude the cost and time of fallbacks, the one-time compile cost, and Varlin's own pricing.</li>
+      <li>Cost counts model tokens only, not compute, storage or review time.</li>
+      <li>Tool latency was simulated.</li>
+      <li>Only writes were graded, not the wording of replies.</li>
+      <li>The run used an earlier build of Varlin than the current one.</li>
+    </ul>
+  </main>
+
+  <footer class="foot container">
+    <span>&copy; 2026 Varlin</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/methodology/" aria-current="page">Methodology</a>
+      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+    </nav>
+  </footer>
+
+</div>
+
+<script src="/script.js?v=6"></script>
+</body>
+</html>

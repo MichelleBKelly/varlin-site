@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 
 <script type="application/ld+json">
 {
@@ -45,6 +45,118 @@
       "name": "Varlin",
       "url": "https://varlin.dev/",
       "publisher": { "@id": "https://varlin.dev/#org" }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Varlin actually do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Varlin sits between your app and your agent and records each request. When the agent keeps running the same tool-calling procedure, Varlin has a model write a small Python function for it and tests it against the recorded runs. Once a person approves it, matching requests run that code instead of the agent's step-by-step planning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from response or semantic caching?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A cache returns a stored answer. Varlin's compiled code re-runs the procedure against your live tools with the new request's values, so a refund for a different order gets its own result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a request doesn't match a compiled path?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your agent handles it, after a quick routing check that adds some latency. If compiled code starts on a request and a guard or check fails, it hands the request back to the agent with a note of what was already done."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Varlin make writes to my systems, and how are they protected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compiled code asks Varlin for writes, which are normally held until the code finishes and every guard and write limit passes. They are then committed in order, each with an idempotency key, so a retry never repeats a write that already landed. Writes are not atomic across systems: if one fails partway, the request goes back to your agent with a note of what landed and what didn't."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who approves compiled code, and can I read or edit it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compiled code is plain Python you can read before approving it. It can't serve traffic until a person on your team approves that exact version, by its hash, and promotes it. Varlin won't load a file edited after compiling, so changes go through a recompile and a new approval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when my APIs, policies, or data change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your system prompt, tool set or policy version changes, paths built for the old version stop serving until they're recompiled. Within a path, guards hand unfamiliar inputs back to the agent, and Varlin switches a path off automatically if its hand-back rate spikes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which frameworks and models do you support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agents built with the OpenAI or Anthropic SDKs, LangGraph with LangChain tools, or any Python function; tools as Python functions or REST endpoints; state in SQLite, or Postgres for several servers. Varlin's own routing, judging and compiling calls use Anthropic's Claude models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What data leaves my environment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traces and state stay in your own storage. Varlin's model calls go to Anthropic under your API key: routing sees the last few messages with emails and long numbers masked, and compiling sends full example conversations and tool arguments, unredacted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the benchmark numbers come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From one internal run on December 2, 2026: 300 synthetic conversations in a mock support shop, with live Claude models and simulated tool latency. The 70×, ~2× and 4.2× figures cover only requests served by compiled code; across all traffic in that run, Varlin was 1.84× cheaper. Full details are in the methodology."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do you need from me for the Free Trace Diagnostic, and what happens to my traces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five to ten staging traces of your agent's runs, with personal data redacted, plus a short note on what the agent does. We use them only to prepare your report and delete them within 30 days of sending it, or sooner on request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Varlin production-ready?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Varlin is early, and we're starting with a small number of design partners in shadow mode, where your agent keeps serving every customer. We'll walk you through data handling before you share anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Trace Diagnostic is free. Pilot and paid terms are discussed directly: email hello@varlin.dev."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is behind Varlin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Varlin is built by a solo technical founder. Reach us at hello@varlin.dev."
+      }
     }
   ]
 }
@@ -80,8 +192,8 @@
         <div class="card stat-big">
           <p class="big">91.8%</p>
           <div class="meter" role="img" aria-label="91.8 percent"><i style="width:91.8%"></i></div>
-          <p>of 5,115 real customer automations run as runtime-planning agents.</p>
-          <p class="cite">ReTrace, Nov 2026</p>
+          <p>of 5,115 automations created on one enterprise automation platform (Apr–Jun 2026) were runtime-planning agents.</p>
+          <p class="cite"><a href="https://arxiv.org/abs/2611.14492" target="_blank" rel="noopener">Hou et al., ReTrace, arXiv:2611.14492 (Nov 2026)</a></p>
         </div>
         <div class="card pains">
           <div class="pain">
@@ -120,23 +232,26 @@
           <div class="v v-execute" aria-hidden="true"><p>agent loop</p><div class="lane slow"><i></i></div><p>compiled</p><div class="lane fast"><i></i></div></div>
         </article>
         <article class="layer" style="--i:4">
-          <div class="layer-text"><h3>Safety Net</h3><p>Anything unexpected goes back to the agent before anything is written.</p></div>
+          <div class="layer-text"><h3>Safety Net</h3><p>Anything unexpected goes back to the agent. Pending writes are dropped, and the agent is told about any already made.</p></div>
           <div class="v v-guard" aria-hidden="true"><span class="lane-main"></span><span class="lane-fb"></span><span class="gate"></span><span class="dot a"></span><span class="dot b"></span><span class="lbl">agent</span></div>
         </article>
       </div>
     </section>
 
     <section class="container" id="research">
-      <h2>Results from a live demo</h2>
+      <h2>Internal benchmark</h2>
       <div class="grid-3">
         <article class="card stat-card">
           <p class="stat">70×<span>cheaper per compiled request</span></p>
         </article>
         <article class="card stat-card">
-          <p class="stat">~2×<span>faster</span></p>
+          <p class="stat">2×<span>faster</span></p>
+        </article>
+        <article class="card stat-card">
+          <p class="stat">4.2×<span>fewer tokens per compiled request</span></p>
         </article>
       </div>
-      <p class="footnote">On requests Varlin handles, compared with a prompt-cached Claude Sonnet agent on live models with realistic tool latency. Identical accuracy across 300/300 conversations. Your total savings depend on how repetitive your traffic is.</p>
+      <p class="footnote">On the 99 requests served by compiled code in a mock support shop's refund, damage-ticket and address-change workflows, vs. a prompt-cached Claude Sonnet 5.5 agent with live models and simulated tool latency. Excludes requests that fell back to the agent (36/300 conversations in this run). Made the same correct writes as the agent on 300/300 synthetic test conversations. Your total savings depend on how repetitive your traffic is. <a href="/methodology/">Methodology</a></p>
     </section>
 
     <section class="container" id="integrate">
@@ -167,13 +282,76 @@
       </div>
     </section>
 
+    <section class="container" id="faq">
+      <h2>Questions</h2>
+      <div class="card faq">
+        <details>
+          <summary><h3>What does Varlin actually do?</h3></summary>
+          <p>Varlin sits between your app and your agent and records each request. When the agent keeps running the same tool-calling procedure, Varlin has a model write a small Python function for it and tests it against the recorded runs. Once a person approves it, matching requests run that code instead of the agent's step-by-step planning.</p>
+        </details>
+        <details>
+          <summary><h3>How is this different from response or semantic caching?</h3></summary>
+          <p>A cache returns a stored answer. Varlin's compiled code re-runs the procedure against your live tools with the new request's values, so a refund for a different order gets its own result.</p>
+        </details>
+        <details>
+          <summary><h3>What happens when a request doesn't match a compiled path?</h3></summary>
+          <p>Your agent handles it, after a quick routing check that adds some latency. If compiled code starts on a request and a guard or check fails, it hands the request back to the agent with a note of what was already done.</p>
+        </details>
+        <details>
+          <summary><h3>Can Varlin make writes to my systems, and how are they protected?</h3></summary>
+          <p>Compiled code asks Varlin for writes, which are normally held until the code finishes and every guard and write limit passes. They are then committed in order, each with an idempotency key, so a retry never repeats a write that already landed. Writes are not atomic across systems: if one fails partway, the request goes back to your agent with a note of what landed and what didn't.</p>
+        </details>
+        <details>
+          <summary><h3>Who approves compiled code, and can I read or edit it?</h3></summary>
+          <p>Compiled code is plain Python you can read before approving it. It can't serve traffic until a person on your team approves that exact version, by its hash, and promotes it. Varlin won't load a file edited after compiling, so changes go through a recompile and a new approval.</p>
+        </details>
+        <details>
+          <summary><h3>What happens when my APIs, policies, or data change?</h3></summary>
+          <p>If your system prompt, tool set or policy version changes, paths built for the old version stop serving until they're recompiled. Within a path, guards hand unfamiliar inputs back to the agent, and Varlin switches a path off automatically if its hand-back rate spikes.</p>
+        </details>
+        <details>
+          <summary><h3>Which frameworks and models do you support?</h3></summary>
+          <p>Agents built with the OpenAI or Anthropic SDKs, LangGraph with LangChain tools, or any Python function; tools as Python functions or REST endpoints; state in SQLite, or Postgres for several servers. Varlin's own routing, judging and compiling calls use Anthropic's Claude models.</p>
+        </details>
+        <details>
+          <summary><h3>What data leaves my environment?</h3></summary>
+          <p>Traces and state stay in your own storage. Varlin's model calls go to Anthropic under your API key: routing sees the last few messages with emails and long numbers masked, and compiling sends full example conversations and tool arguments, unredacted.</p>
+        </details>
+        <details>
+          <summary><h3>Where do the benchmark numbers come from?</h3></summary>
+          <p>From one internal run on December 2, 2026: 300 synthetic conversations in a mock support shop, with live Claude models and simulated tool latency. The 70×, ~2× and 4.2× figures cover only requests served by compiled code; across all traffic in that run, Varlin was 1.84× cheaper. Full details are in the <a href="/methodology/">methodology</a>.</p>
+        </details>
+        <details>
+          <summary><h3>What do you need from me for the Free Trace Diagnostic, and what happens to my traces?</h3></summary>
+          <p>Five to ten staging traces of your agent's runs, with personal data redacted, plus a short note on what the agent does. We use them only to prepare your report and delete them within 30 days of sending it, or sooner on request.</p>
+        </details>
+        <details>
+          <summary><h3>Is Varlin production-ready?</h3></summary>
+          <p>Not yet. Varlin is early, and we're starting with a small number of design partners in shadow mode, where your agent keeps serving every customer. We'll walk you through data handling before you share anything.</p>
+        </details>
+        <details>
+          <summary><h3>How much does it cost?</h3></summary>
+          <p>The Trace Diagnostic is free. Pilot and paid terms are discussed directly: email hello@varlin.dev.</p>
+        </details>
+        <details>
+          <summary><h3>Who is behind Varlin?</h3></summary>
+          <p>Varlin is built by a solo technical founder. Reach us at hello@varlin.dev.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="container" id="status">
+      <h2>Where we are</h2>
+      <p class="intro status-copy">Varlin is early, built by a solo technical founder. We're taking on a small number of design partners. Redact traces before you send them, and we'll walk you through data handling before you share anything.</p>
+    </section>
+
     <section class="container" id="diagnostic">
       <div class="dx">
         <div class="dx-copy">
           <h2>Start with a Free Trace Diagnostic</h2>
           <ul class="dx-steps">
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span><p>Send 5–10 staging traces. No customer data needed.</p></li>
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><p>Get a 1-page savings report.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span><p>Send 5–10 staging traces with personal data redacted. We use them only for your report and delete them within 30 days of sending it, or sooner on request.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><p>Get a 1-page report with estimated savings.</p></li>
           </ul>
         </div>
 
@@ -193,6 +371,7 @@
           </div>
           <button class="btn primary" type="submit">Request a Free Trace Diagnostic</button>
           <p class="form-msg" id="dx-msg" role="status" aria-live="polite"></p>
+          <p class="form-note">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
         </form>
       </div>
     </section>
@@ -201,7 +380,11 @@
 
   <footer class="foot container">
     <span>&copy; 2026 Varlin</span>
-    <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/methodology/">Methodology</a>
+      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+    </nav>
   </footer>
 
 </div>

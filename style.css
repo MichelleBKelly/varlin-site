@@ -152,6 +152,37 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 40px 56px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--ink); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+
+/* Form note */
+.form-note { font-size: .85rem; color: var(--muted); }
+.form-note a:hover { color: var(--ink); }
+
+/* FAQ: native <details> accordion */
+.faq { margin-top: 44px; padding-block: 8px; }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-family: var(--mono); font-size: 1.2rem; line-height: 1; color: var(--muted); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.faq summary h3 { font-size: 1.1rem; }
+.faq details p { padding-bottom: 22px; max-width: 72ch; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+.status-copy { max-width: 62ch; }
+
+/* Document pages (methodology, privacy) */
+.doc { padding-block: clamp(24px, 5vw, 56px) var(--pad); }
+.doc > * { max-width: 78ch; }
+.doc h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+.doc h2 { margin-top: 44px; font-size: 1.5rem; max-width: none; }
+.doc p, .doc ul { margin: 14px 0 0; color: color-mix(in srgb, var(--ink) 90%, transparent); }
+.doc ul { padding-left: 1.2em; }
+.doc li + li { margin-top: 6px; }
+.doc .intro { color: var(--muted); }
+.doc table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: .95rem; }
+.doc th, .doc td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc th { font-weight: 500; }
+.doc .table-wrap { overflow-x: auto; }
 
 /* Responsive */
 @media (max-width: 900px) {
