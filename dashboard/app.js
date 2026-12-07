@@ -258,8 +258,10 @@
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (m) { show(validate(m)); say(""); })
           .catch(function () {
-            say("Can't reach Varlin on this computer. Is `python -m varlin dashboard` still running? Some browsers " +
-                "(Safari) block this: use `python -m varlin metrics --out metrics.json` and drop the file here instead.");
+            say("Can't reach Varlin on this computer. If your browser asked to let varlin.dev access devices on your " +
+                "local network, choose Allow (or allow it in the site settings next to the address bar), then reload. " +
+                "Also check that `python -m varlin dashboard` is still running. If your browser or company settings " +
+                "block this (Safari often does), run `python -m varlin metrics --out metrics.json` and drop the file here.");
             drop.hidden = false;
           });
       };

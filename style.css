@@ -168,7 +168,6 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .faq summary h3 { font-size: 1.1rem; }
 .faq details p { padding-bottom: 22px; max-width: 72ch; color: color-mix(in srgb, var(--ink) 88%, transparent); }
-.status-copy { max-width: 62ch; }
 
 /* Document pages (methodology, privacy) */
 .doc { padding-block: clamp(24px, 5vw, 56px) var(--pad); }
