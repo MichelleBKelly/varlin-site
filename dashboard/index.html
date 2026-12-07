@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080a0f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src http://127.0.0.1:* http://localhost:*; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Varlin dashboard</title>
+<meta name="description" content="Your Varlin deployment: workflows, shadow checks and savings. The numbers come from your own machine.">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/dashboard/app.css?v=2">
+</head>
+<body data-start="startDashboard">
+<div class="page">
+  <header class="top container">
+    <a class="logo" href="/" aria-label="Varlin home">
+      <span aria-hidden="true">V<span class="lam">V</span>RLIN</span>
+    </a>
+    <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+  </header>
+
+  <main class="container dash">
+    <h1 id="title">Varlin dashboard</h1>
+    <p class="sub">Workflows, shadow checks and savings for your deployment.</p>
+    <p id="status" class="note" role="status" aria-live="polite"></p>
+
+    <section id="drop" class="drop" aria-labelledby="how">
+      <h2 id="how">Open your dashboard</h2>
+      <ol>
+        <li>On the machine running Varlin: <code>python -m varlin dashboard --app your_app:vr</code></li>
+        <li>Open the link it prints. Your browser reads the numbers straight from that machine; they never pass through varlin.dev.</li>
+        <li>Or make a file with <code>python -m varlin metrics --out metrics.json --app your_app:vr</code> and drop it here.</li>
+      </ol>
+      <div class="btn-row">
+        <label class="btn" for="file">Choose a metrics file</label>
+        <input id="file" type="file" accept="application/json,.json" class="sr-only">
+        <span class="muted">Counts, modes and costs only: no customer messages, order data, code or names.</span>
+      </div>
+    </section>
+
+    <div id="out"></div>
+  </main>
+
+  <footer class="foot container">
+    <span>&copy; 2026 Varlin</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/methodology/">Methodology</a>
+      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+    </nav>
+  </footer>
+</div>
+<script src="/dashboard/app.js?v=2"></script>
+<script src="/dashboard/start.js?v=1"></script>
+</body>
+</html>
