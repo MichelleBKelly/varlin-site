@@ -138,9 +138,8 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .book { display: grid; justify-items: center; max-width: 680px; margin-inline: auto; padding: clamp(32px, 6vw, 56px); text-align: center; }
 .book h2 { margin-inline: auto; }
 .book-sub { margin-top: 20px; max-width: 52ch; color: color-mix(in srgb, var(--ink) 88%, transparent); }
-.book .btn { margin-top: 32px; }
-.book-alt { margin-top: 18px; padding: 0; border: 0; background: none; font: inherit; font-size: .95rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.book-alt:hover, .book-alt[aria-expanded="true"] { color: var(--ink); }
+.book-cta { margin-top: 32px; }
+.book-alt[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }
 .dx-form { display: grid; gap: 18px; width: 100%; max-width: 460px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); text-align: left; }
 .dx-form[hidden] { display: none; }
 .dx-form .btn { width: 100%; margin-top: 0; }
