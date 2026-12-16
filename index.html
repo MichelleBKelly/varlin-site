@@ -6,25 +6,25 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080a0f">
 
-<title>Varlin | Guarded, Human-Approved Python for AI Agents</title>
-<meta name="description" content="Varlin turns repetitive AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning.">
+<title>Varlin | Make Your AI Agents Faster and Cheaper</title>
+<meta name="description" content="Most requests your AI agent gets follow the same steps every time. Varlin turns those into simple code, so the AI doesn't redo the work.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://varlin.dev/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Varlin">
-<meta property="og:title" content="Varlin | Guarded, Human-Approved Python for AI Agents">
-<meta property="og:description" content="Varlin turns repetitive AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning.">
+<meta property="og:title" content="Varlin | Make Your AI Agents Faster and Cheaper">
+<meta property="og:description" content="Most requests your AI agent gets follow the same steps every time. Varlin turns those into simple code, so the AI doesn't redo the work.">
 <meta property="og:url" content="https://varlin.dev/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://varlin.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Varlin: Your agents shouldn't re-plan the same workflow on every run.">
+<meta property="og:image:alt" content="Varlin: Make your AI agents faster, cheaper and predictable.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://varlin.dev/og.png">
-<meta name="twitter:title" content="Varlin | Guarded, Human-Approved Python for AI Agents">
-<meta name="twitter:description" content="Varlin turns repetitive AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning.">
+<meta name="twitter:title" content="Varlin | Make Your AI Agents Faster and Cheaper">
+<meta name="twitter:description" content="Most requests your AI agent gets follow the same steps every time. Varlin turns those into simple code, so the AI doesn't redo the work.">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -48,7 +48,7 @@
       "email": "hello@varlin.dev",
       "logo": "https://varlin.dev/logo.png",
       "image": "https://varlin.dev/og.png",
-      "description": "Varlin turns repetitive AI agent workflows into guarded, human-approved Python that skips unnecessary LLM planning. Early preview."
+      "description": "Most requests your AI agent gets follow the same steps every time. Varlin turns those into simple code, so the AI doesn't redo the work. Early preview."
     },
     {
       "@type": "WebSite",
@@ -68,82 +68,82 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What does Varlin actually do?",
+      "name": "What does Varlin do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Varlin sits between your app and your agent and records each request. When the agent keeps running the same tool-calling procedure, Varlin has a model write a small Python function for it and tests it against the recorded runs. Once a person approves it, matching requests run that code instead of the agent's step-by-step planning."
+        "text": "Varlin watches the requests your AI agent handles. When it sees the agent doing the same steps again and again, it writes those steps as simple code and checks it against past requests. Once someone on your team approves it, those requests run on the code instead of making the AI think through every step."
       }
     },
     {
       "@type": "Question",
-      "name": "How hard is it to integrate?",
+      "name": "Is it hard to set up?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not hard. Varlin drops in front of the agent you already have, so you keep your agent, prompts and tools as they are. It works with agents built on the OpenAI or Anthropic SDKs, LangGraph, or any Python function, and with tools that are Python functions or REST endpoints. It starts in shadow mode, so nothing changes for your customers until you approve and promote a compiled path."
+        "text": "No. Varlin sits in front of the AI agent you already have, so your agent, its instructions and its tools stay the same. It works with agents built on OpenAI, Anthropic, LangGraph or plain Python. At first it only watches and tests, so your customers see no change until you turn the code on."
       }
     },
     {
       "@type": "Question",
-      "name": "How is this different from response or semantic caching?",
+      "name": "Isn't this just caching?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A cache returns a stored answer. Varlin's compiled code re-runs the procedure against your live tools with the new request's values, so a refund for a different order gets its own result."
+        "text": "No. A cache gives back an old answer. Varlin's code runs the steps again with fresh data each time, so a refund for a different order gets its own correct result."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens when a request doesn't match a compiled path?",
+      "name": "What happens with unusual requests?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your agent handles it, after a quick routing check that adds some latency. If compiled code starts on a request and a guard or check fails, it hands the request back to the agent with a note of what was already done."
+        "text": "Your AI agent handles them like normal. Varlin takes a moment to check each request first, so there's a small delay. If the code starts a request and something looks off, it hands it back to the AI with a note of what was already done."
       }
     },
     {
       "@type": "Question",
-      "name": "Can Varlin make writes to my systems, and how are they protected?",
+      "name": "Can Varlin change things in my systems? How is that kept safe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Compiled code asks Varlin for writes, which are normally held until the code finishes and every guard and write limit passes. They are then committed in order, each with an idempotency key, so a retry never repeats a write that already landed. Writes are not atomic across systems: if one fails partway, the request goes back to your agent with a note of what landed and what didn't."
+        "text": "Yes, carefully. Changes, like issuing a refund, are held until every check passes, then made in order. Each change is tagged so a retry never does it twice. If a change fails partway through, the request goes back to your AI agent with a note of what went through and what didn't."
       }
     },
     {
       "@type": "Question",
-      "name": "Who approves compiled code, and can I read or edit it?",
+      "name": "Who approves the code? Can I read it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Compiled code is plain Python you can read before approving it. It can't serve traffic until a person on your team approves that exact version, by its hash, and promotes it. Varlin won't load a file edited after compiling, so changes go through a recompile and a new approval."
+        "text": "The code is plain Python you can read before you approve it. Nothing runs for customers until someone on your team approves that exact version. If the file is changed later, Varlin won't run it until it's rebuilt and approved again."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens when my APIs, policies, or data change?",
+      "name": "What if my systems or rules change?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If your system prompt, tool set or policy version changes, paths built for the old version stop serving until they're recompiled. Within a path, guards hand unfamiliar inputs back to the agent, and Varlin switches a path off automatically if its hand-back rate spikes."
+        "text": "If your AI's instructions, tools or policies change, code built for the old setup stops running until it's rebuilt. Unfamiliar requests get handed back to the AI, and if a piece of code starts handing back too many, Varlin switches it off on its own."
       }
     },
     {
       "@type": "Question",
-      "name": "What data leaves my environment?",
+      "name": "What data leaves my company?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Traces and state stay in your own storage. Varlin's model calls go to Anthropic under your API key: routing sees the last few messages with emails and long numbers masked, and compiling sends full example conversations and tool arguments, unredacted."
+        "text": "Your records stay in your own storage. Varlin uses Anthropic's AI with your own API key. To sort requests, it sends the last few messages with emails and long numbers hidden. To write code, it sends full example conversations, with nothing hidden."
       }
     },
     {
       "@type": "Question",
-      "name": "Where do the benchmark numbers come from?",
+      "name": "Where do the numbers come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "From one internal run on December 2, 2026: 300 synthetic conversations in a mock support shop, with live Claude models and simulated tool latency. The 70×, ~2× and 4.2× figures cover only requests served by compiled code; across all traffic in that run, Varlin was 1.84× cheaper. Full details are in the methodology."
+        "text": "One internal test on December 2, 2026, using 300 made-up support chats in a pretend online shop, with real Claude AI models. The 70× and 2× numbers only count routine requests handled by the code. Counting every request, Varlin was 1.84× cheaper. Full details are in the methodology at varlin.dev/methodology."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Varlin production-ready?",
+      "name": "Is Varlin ready to use with real customers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. Varlin is early, and we're starting with a small number of design partners in shadow mode, where your agent keeps serving every customer. We'll walk you through data handling before you share anything."
+        "text": "Not yet. We're early and working with a few design partners. At the start, Varlin only watches, and your AI agent keeps answering every customer. We'll explain how your data is handled before you share anything."
       }
     },
     {
@@ -151,7 +151,7 @@
       "name": "How much does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The intro call is free. Pilot and paid terms depend on your workflows, and we'll go through them on the call or by email at hello@varlin.dev."
+        "text": "The first call is free. Pricing depends on what you need. We'll talk it through on the call, or email us at hello@varlin.dev."
       }
     }
   ]
@@ -174,88 +174,88 @@
   <main>
 
     <section class="hero container">
-      <h1>Your agents shouldn't re-plan the same workflow on every run.</h1>
-      <p class="lede">Angel-backed. Varlin stops agents from rethinking repeat work, for faster, cheaper, deterministic workflows.</p>
+      <h1>Make your AI agents faster, cheaper and predictable.</h1>
+      <p class="lede">Most requests your AI agent gets follow the same steps every time. Varlin turns those into simple code, so the AI doesn't redo the work.</p>
       <div class="cta">
-        <a class="btn primary" href="#book">Get in Touch</a>
+        <a class="btn primary" href="#book">Talk to Us</a>
         <a class="btn ghost" href="#how">How It Works</a>
       </div>
     </section>
 
     <section class="container" id="problem">
-      <h2>Agents re-think every step, every time.</h2>
+      <h2>Today, AI agents redo the same work every time.</h2>
       <div class="problem-grid">
         <div class="card stat-big">
           <p class="big">91.8%</p>
           <div class="meter" role="img" aria-label="91.8 percent"><i style="width:91.8%"></i></div>
-          <p>of 5,115 automations created on one enterprise automation platform were runtime-planning agents.</p>
+          <p>of 5,115 automations on one large company's platform had the AI work out every step from scratch, every time.</p>
           <p class="cite"><a href="https://arxiv.org/abs/2611.14492" target="_blank" rel="noopener">Hou et al., ReTrace, arXiv:2611.14492 (Nov 2026)</a></p>
         </div>
         <div class="card pains">
           <div class="pain">
             <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div><h3>Compounding Latency</h3><p>Every step waits on another model call.</p></div>
+            <div><h3>Slow</h3><p>Every step waits for the AI to think.</p></div>
           </div>
           <div class="pain">
             <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span>
-            <div><h3>Margin Erosion</h3><p>Top token rates for steps that never change.</p></div>
+            <div><h3>Expensive</h3><p>You pay full AI prices for steps that never change.</p></div>
           </div>
           <div class="pain">
             <span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l4 10h8"/><path d="M4 17h4l4-10h8"/></svg></span>
-            <div><h3>Unpredictable Behavior</h3><p>Scripts break. LLMs improvise.</p></div>
+            <div><h3>Unpredictable</h3><p>The AI can do the same task differently each time.</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <section class="container" id="how">
-      <h2>Learn it once. Run it fast.</h2>
+      <h2>How it works</h2>
       <div class="stack">
         <article class="layer" style="--i:0">
-          <div class="layer-text"><h3>Observe</h3><p>Watch real runs.</p></div>
+          <div class="layer-text"><h3>Watch</h3><p>Varlin watches your AI agent handle real requests, like refunds or bookings.</p></div>
           <div class="v v-observe" aria-hidden="true"><i style="--w:82%;--n:0"></i><i style="--w:64%;--n:1"></i><i style="--w:90%;--n:2"></i><i style="--w:48%;--n:3"></i><i style="--w:72%;--n:4"></i><i style="--w:58%;--n:5"></i></div>
         </article>
         <article class="layer" style="--i:1">
-          <div class="layer-text"><h3>Compile</h3><p>Turn repeated steps into code you approve.</p></div>
+          <div class="layer-text"><h3>Turn into code</h3><p>It writes the repeated steps as simple code. Your team approves it.</p></div>
           <div class="v v-compile" aria-hidden="true"><div class="blocks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><span class="out"></span></div>
         </article>
         <article class="layer" style="--i:2">
-          <div class="layer-text"><h3>Shadow</h3><p>Prove it next to your agent on real traffic. Goes live only when you promote it.</p></div>
-          <div class="v v-shadow" aria-hidden="true"><div class="sh-head"><p>agent · live</p><p>code · shadow</p></div><div class="sh-row" style="--n:0"><span class="a" style="--w:62%"></span><b>=</b><span class="c" style="--w:62%"></span></div><div class="sh-row" style="--n:1"><span class="a" style="--w:84%"></span><b>=</b><span class="c" style="--w:84%"></span></div><div class="sh-row" style="--n:2"><span class="a" style="--w:48%"></span><b>=</b><span class="c" style="--w:48%"></span></div><span class="verdict">match</span></div>
+          <div class="layer-text"><h3>Test</h3><p>The code runs quietly next to your AI to check it gets the same results. It only goes live when you say so.</p></div>
+          <div class="v v-shadow" aria-hidden="true"><div class="sh-head"><p>AI · live</p><p>code · testing</p></div><div class="sh-row" style="--n:0"><span class="a" style="--w:62%"></span><b>=</b><span class="c" style="--w:62%"></span></div><div class="sh-row" style="--n:1"><span class="a" style="--w:84%"></span><b>=</b><span class="c" style="--w:84%"></span></div><div class="sh-row" style="--n:2"><span class="a" style="--w:48%"></span><b>=</b><span class="c" style="--w:48%"></span></div><span class="verdict">match</span></div>
         </article>
         <article class="layer" style="--i:3">
-          <div class="layer-text"><h3>Execute</h3><p>Skip the agent's planning on routine requests.</p></div>
-          <div class="v v-execute" aria-hidden="true"><p>agent loop</p><div class="lane slow"><i></i></div><p>compiled</p><div class="lane fast"><i></i></div></div>
+          <div class="layer-text"><h3>Run</h3><p>Routine requests run on the code, so the AI doesn't have to think them through.</p></div>
+          <div class="v v-execute" aria-hidden="true"><p>AI</p><div class="lane slow"><i></i></div><p>code</p><div class="lane fast"><i></i></div></div>
         </article>
         <article class="layer" style="--i:4">
-          <div class="layer-text"><h3>Safety Net</h3><p>Anything unexpected goes back to the agent. Pending writes are dropped, and the agent is told about any already made.</p></div>
-          <div class="v v-guard" aria-hidden="true"><span class="lane-main"></span><span class="lane-fb"></span><span class="gate"></span><span class="dot a"></span><span class="dot b"></span><span class="lbl">agent</span></div>
+          <div class="layer-text"><h3>Safety net</h3><p>Anything unusual goes back to the AI, with a note of what was already done.</p></div>
+          <div class="v v-guard" aria-hidden="true"><span class="lane-main"></span><span class="lane-fb"></span><span class="gate"></span><span class="dot a"></span><span class="dot b"></span><span class="lbl">AI</span></div>
         </article>
       </div>
       <p class="footnote"><a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Watch the demo video</a></p>
     </section>
 
     <section class="container" id="research">
-      <h2>Internal benchmark</h2>
+      <h2>In our test</h2>
       <div class="grid-3">
         <article class="card stat-card">
-          <p class="stat">70×<span>cheaper per compiled request</span></p>
+          <p class="stat">70×<span>cheaper on routine requests</span></p>
         </article>
         <article class="card stat-card">
-          <p class="stat">2×<span>faster</span></p>
+          <p class="stat">2×<span>faster on routine requests</span></p>
         </article>
         <article class="card stat-card">
-          <p class="stat">4.2×<span>fewer tokens per compiled request</span></p>
+          <p class="stat">0<span>wrong actions in 300 test chats</span></p>
         </article>
       </div>
-      <p class="footnote">From one internal run of 300 synthetic support conversations; across all traffic, Varlin was 1.84× cheaper. <a href="/methodology/">Methodology</a></p>
+      <p class="footnote">Internal test, Dec 2026, on 300 sample support chats. Counting every request, Varlin was 1.84× cheaper. <a href="/methodology/">How we tested</a></p>
     </section>
 
     <section class="container" id="integrate">
-      <h2>Drops in front of the agent you already have.</h2>
-      <div class="hub" role="img" aria-label="Varlin sits between your agent and your tools. Your agent and tools stay exactly as they are.">
+      <h2>Works with the AI agent you already have.</h2>
+      <div class="hub" role="img" aria-label="Varlin sits between your AI agent and your tools. Neither needs to change.">
         <div class="node n-agent">
-          <p class="node-k">Your agent</p>
+          <p class="node-k">Your AI agent</p>
           <p class="node-txt">Stays exactly as it is.</p>
         </div>
         <div class="wire w-left"><i></i></div>
@@ -275,48 +275,48 @@
       <h2>Questions</h2>
       <div class="card faq">
         <details>
-          <summary><h3>What does Varlin actually do?</h3></summary>
-          <p>Varlin sits between your app and your agent and records each request. When the agent keeps running the same tool-calling procedure, Varlin has a model write a small Python function for it and tests it against the recorded runs. Once a person approves it, matching requests run that code instead of the agent's step-by-step planning.</p>
+          <summary><h3>What does Varlin do?</h3></summary>
+          <p>Varlin watches the requests your AI agent handles. When it sees the agent doing the same steps again and again, it writes those steps as simple code and checks it against past requests. Once someone on your team approves it, those requests run on the code instead of making the AI think through every step.</p>
         </details>
         <details>
-          <summary><h3>How hard is it to integrate?</h3></summary>
-          <p>Not hard. Varlin drops in front of the agent you already have, so you keep your agent, prompts and tools as they are. It works with agents built on the OpenAI or Anthropic SDKs, LangGraph, or any Python function, and with tools that are Python functions or REST endpoints. It starts in shadow mode, so nothing changes for your customers until you approve and promote a compiled path.</p>
+          <summary><h3>Is it hard to set up?</h3></summary>
+          <p>No. Varlin sits in front of the AI agent you already have, so your agent, its instructions and its tools stay the same. It works with agents built on OpenAI, Anthropic, LangGraph or plain Python. At first it only watches and tests, so your customers see no change until you turn the code on.</p>
         </details>
         <details>
-          <summary><h3>How is this different from response or semantic caching?</h3></summary>
-          <p>A cache returns a stored answer. Varlin's compiled code re-runs the procedure against your live tools with the new request's values, so a refund for a different order gets its own result.</p>
+          <summary><h3>Isn't this just caching?</h3></summary>
+          <p>No. A cache gives back an old answer. Varlin's code runs the steps again with fresh data each time, so a refund for a different order gets its own correct result.</p>
         </details>
         <details>
-          <summary><h3>What happens when a request doesn't match a compiled path?</h3></summary>
-          <p>Your agent handles it, after a quick routing check that adds some latency. If compiled code starts on a request and a guard or check fails, it hands the request back to the agent with a note of what was already done.</p>
+          <summary><h3>What happens with unusual requests?</h3></summary>
+          <p>Your AI agent handles them like normal. Varlin takes a moment to check each request first, so there's a small delay. If the code starts a request and something looks off, it hands it back to the AI with a note of what was already done.</p>
         </details>
         <details>
-          <summary><h3>Can Varlin make writes to my systems, and how are they protected?</h3></summary>
-          <p>Compiled code asks Varlin for writes, which are normally held until the code finishes and every guard and write limit passes. They are then committed in order, each with an idempotency key, so a retry never repeats a write that already landed. Writes are not atomic across systems: if one fails partway, the request goes back to your agent with a note of what landed and what didn't.</p>
+          <summary><h3>Can Varlin change things in my systems? How is that kept safe?</h3></summary>
+          <p>Yes, carefully. Changes, like issuing a refund, are held until every check passes, then made in order. Each change is tagged so a retry never does it twice. If a change fails partway through, the request goes back to your AI agent with a note of what went through and what didn't.</p>
         </details>
         <details>
-          <summary><h3>Who approves compiled code, and can I read or edit it?</h3></summary>
-          <p>Compiled code is plain Python you can read before approving it. It can't serve traffic until a person on your team approves that exact version, by its hash, and promotes it. Varlin won't load a file edited after compiling, so changes go through a recompile and a new approval.</p>
+          <summary><h3>Who approves the code? Can I read it?</h3></summary>
+          <p>The code is plain Python you can read before you approve it. Nothing runs for customers until someone on your team approves that exact version. If the file is changed later, Varlin won't run it until it's rebuilt and approved again.</p>
         </details>
         <details>
-          <summary><h3>What happens when my APIs, policies, or data change?</h3></summary>
-          <p>If your system prompt, tool set or policy version changes, paths built for the old version stop serving until they're recompiled. Within a path, guards hand unfamiliar inputs back to the agent, and Varlin switches a path off automatically if its hand-back rate spikes.</p>
+          <summary><h3>What if my systems or rules change?</h3></summary>
+          <p>If your AI's instructions, tools or policies change, code built for the old setup stops running until it's rebuilt. Unfamiliar requests get handed back to the AI, and if a piece of code starts handing back too many, Varlin switches it off on its own.</p>
         </details>
         <details>
-          <summary><h3>What data leaves my environment?</h3></summary>
-          <p>Traces and state stay in your own storage. Varlin's model calls go to Anthropic under your API key: routing sees the last few messages with emails and long numbers masked, and compiling sends full example conversations and tool arguments, unredacted.</p>
+          <summary><h3>What data leaves my company?</h3></summary>
+          <p>Your records stay in your own storage. Varlin uses Anthropic's AI with your own API key. To sort requests, it sends the last few messages with emails and long numbers hidden. To write code, it sends full example conversations, with nothing hidden.</p>
         </details>
         <details>
-          <summary><h3>Where do the benchmark numbers come from?</h3></summary>
-          <p>From one internal run on December 2, 2026: 300 synthetic conversations in a mock support shop, with live Claude models and simulated tool latency. The 70×, ~2× and 4.2× figures cover only requests served by compiled code; across all traffic in that run, Varlin was 1.84× cheaper. Full details are in the <a href="/methodology/">methodology</a>.</p>
+          <summary><h3>Where do the numbers come from?</h3></summary>
+          <p>One internal test on December 2, 2026, using 300 made-up support chats in a pretend online shop, with real Claude AI models. The 70× and 2× numbers only count routine requests handled by the code. Counting every request, Varlin was 1.84× cheaper. Full details are in <a href="/methodology/">how we tested</a>.</p>
         </details>
         <details>
-          <summary><h3>Is Varlin production-ready?</h3></summary>
-          <p>Not yet. Varlin is early, and we're starting with a small number of design partners in shadow mode, where your agent keeps serving every customer. We'll walk you through data handling before you share anything.</p>
+          <summary><h3>Is Varlin ready to use with real customers?</h3></summary>
+          <p>Not yet. We're early and working with a few design partners. At the start, Varlin only watches, and your AI agent keeps answering every customer. We'll explain how your data is handled before you share anything.</p>
         </details>
         <details>
           <summary><h3>How much does it cost?</h3></summary>
-          <p>The intro call is free. Pilot and paid terms depend on your workflows, and we'll go through them on the call or by email at hello@varlin.dev.</p>
+          <p>The first call is free. Pricing depends on what you need. We'll talk it through on the call, or email us at hello@varlin.dev.</p>
         </details>
       </div>
     </section>
@@ -324,7 +324,7 @@
     <section class="container" id="book">
       <div class="card book">
         <h2>Book a 15-minute call</h2>
-        <p class="book-sub">Tell us which workflows your agents repeat, and we'll tell you honestly whether Varlin can make them faster and cheaper.</p>
+        <p class="book-sub">Tell us what your AI agent does over and over. We'll tell you honestly if Varlin can make it faster and cheaper.</p>
         <div class="cta book-cta">
           <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
           <button class="btn ghost book-alt" type="button" aria-expanded="false" aria-controls="dx-form">Send us an email</button>
@@ -341,7 +341,7 @@
           </div>
           <div class="field">
             <label for="dx-message">Message <span class="opt">(optional)</span></label>
-            <textarea id="dx-message" name="message" rows="3" placeholder="What does your agent do?"></textarea>
+            <textarea id="dx-message" name="message" rows="3" placeholder="What does your AI agent do?"></textarea>
           </div>
           <button class="btn primary" type="submit">Send</button>
           <p class="form-msg" id="dx-msg" role="status" aria-live="polite"></p>
@@ -356,7 +356,7 @@
     <span>&copy; 2026 Varlin, Inc.</span>
     <nav class="foot-links" aria-label="Footer">
       <a href="/privacy/">Privacy Policy</a>
-      <a href="/methodology/">Methodology</a>
+      <a href="/methodology/">How We Tested</a>
       <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
       <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
     </nav>

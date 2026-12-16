@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080a0f">
 
-<title>Benchmark Methodology | Varlin</title>
-<meta name="description" content="How Varlin's internal benchmark was run: workflows, models, baseline, test set, measurement and limitations.">
+<title>How We Tested | Varlin</title>
+<meta name="description" content="How we tested Varlin: what we ran, how we measured it, the results, and what the test doesn't show.">
 <link rel="canonical" href="https://varlin.dev/methodology/">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -32,66 +32,76 @@
   </header>
 
   <main class="container doc">
-    <h1>Benchmark methodology</h1>
-    <p class="intro">How the figures in the Internal benchmark section were produced. One internal run, on December 2, 2026.</p>
+    <h1>How we tested</h1>
+    <p class="intro">How we got the numbers on our homepage. This was one internal test, run on December 2, 2026.</p>
 
-    <h2>Workflows</h2>
-    <p>A mock customer-support shop with synthetic customers and orders. No real money or customer data was involved. Varlin compiled four workflows; three passed the shadow checks and served traffic:</p>
+    <h2>In short</h2>
     <ul>
-      <li>Refund or store credit for an order</li>
-      <li>Damage report: create a ticket, add a note, email the customer</li>
-      <li>Address change, with a confirmation email</li>
+      <li>We built a pretend online shop with made-up customers and orders. No real money or customer data was used.</li>
+      <li>We sent the same 300 made-up support chats to an AI agent on its own, and to the same agent with Varlin in front of it.</li>
+      <li>On routine requests that Varlin's code handled, it was about 70× cheaper and 2× faster.</li>
+      <li>Counting every request, including unusual ones the AI still handled, Varlin was 1.84× cheaper.</li>
+      <li>Both setups took the right actions in all 300 chats.</li>
     </ul>
-    <p>A fourth workflow (return all items) had a shadow mismatch, so it was never promoted and the agent kept serving it.</p>
 
-    <h2>Models and baseline</h2>
+    <h2>What the shop handled</h2>
+    <p>Varlin turned four kinds of request into code. Three passed testing and were switched on:</p>
     <ul>
-      <li>Baseline agent: <code>claude-sonnet-5-5</code>, with prompt caching on. The same agent ran in both arms.</li>
-      <li>Varlin's router and intent judge: <code>claude-haiku-5-5</code>, default effort.</li>
-      <li>Varlin's compiler: <code>claude-opus-5-5</code>.</li>
+      <li>Refunds or store credit for an order</li>
+      <li>Damaged item reports: open a ticket, add a note, email the customer</li>
+      <li>Address changes, with a confirmation email</li>
     </ul>
-    <p>Both arms used the same tools and the same simulated tool latency.</p>
+    <p>The fourth (returning every item in an order) gave different results from the AI during testing, so it was never switched on and the AI kept handling it.</p>
 
-    <h2>Test set</h2>
-    <p>300 synthetic conversations (317 requests, as some conversations had two turns). Each customer message was written by <code>claude-haiku-5-5</code> in a varied style from a scripted scenario; 49 of the 667 messages generated across the whole run failed their checks and used a template instead. The mix covered refunds, two-turn refunds, returns, damage reports, address changes, order-status questions and FAQs, plus fraud, threat and multi-intent cases that should go back to the agent. The mix was an assumption, not real traffic.</p>
-    <p>Before measurement, Varlin learned from a separate batch of conversations, compiled the workflows, scored each intent judge on 20 labelled cases (zero false accepts required), and ran shadow checks. The benchmark used lower shadow gates than Varlin's defaults (10 shadow runs instead of 50), and the benchmark operator approved the code in place of a human reviewer.</p>
-
-    <h2>Fallbacks</h2>
-    <p>36 of the 317 requests fell back from compiled code to the agent, in 36 of the 300 conversations.</p>
-
-    <h2>Measurement</h2>
+    <h2>Which AI models we used</h2>
     <ul>
-      <li>Each conversation went through both arms (agent alone, and the agent behind Varlin), alternating which arm went first.</li>
-      <li>Latency: wall-clock time per request. Tool calls were delayed to simulate real tools, around a median of 150&nbsp;ms per read and 300&nbsp;ms per write.</li>
-      <li>Cost: tokens used, priced at Anthropic's list prices as checked on December 1, 2026 (per million input / output tokens: Sonnet $2 / $10, Haiku $0.10 / $0.50, Opus $4 / $20), with cache reads at 0.05× and cache writes at 1.25× the input price.</li>
-      <li>Ranges are 95% bootstrap intervals, resampling requests.</li>
-      <li>Correctness: each conversation's writes compared with the writes its scenario expected. Reply text was not graded.</li>
+      <li>The AI agent: <code>claude-sonnet-5-5</code>, with prompt caching on. The same agent was used in both setups.</li>
+      <li>Varlin's request sorter and checker: <code>claude-haiku-5-5</code>, default effort.</li>
+      <li>Varlin's code writer: <code>claude-opus-5-5</code>.</li>
+    </ul>
+    <p>Both setups used the same tools, with the same built-in delays to act like real tools.</p>
+
+    <h2>The test chats</h2>
+    <p>300 made-up conversations, with 317 requests in total (some chats had two questions). Each customer message was written by <code>claude-haiku-5-5</code> in a different style from a script. 49 of the 667 messages written during the whole run didn't pass our checks, so we used a standard template message instead.</p>
+    <p>The chats covered refunds, two-step refunds, returns, damaged items, address changes, order status questions and general questions. We also included fraud attempts, threats and messages asking for several things at once, which should go back to the AI. We chose this mix ourselves; it isn't based on real customer traffic.</p>
+    <p>Before the test, Varlin learned from a separate set of chats, wrote its code, checked each request checker on 20 labelled examples (it had to wrongly accept none), and tested the code next to the AI. To save time, we used a shorter testing step than Varlin normally requires (10 test runs instead of 50), and the person running the test approved the code instead of a separate reviewer.</p>
+
+    <h2>Requests sent back to the AI</h2>
+    <p>In 36 of the 300 chats, Varlin's code started a request and then handed it back to the AI (36 of the 317 requests).</p>
+
+    <h2>How we measured</h2>
+    <ul>
+      <li>Every chat ran through both setups, taking turns on which went first.</li>
+      <li>Speed: the real time each request took. Tools were slowed down to act like real ones: about 150&nbsp;ms to look something up and 300&nbsp;ms to make a change.</li>
+      <li>Cost: the AI usage each request needed, priced at Anthropic's list prices on December 1, 2026 (per million tokens in / out: Sonnet $2 / $10, Haiku $0.10 / $0.50, Opus $4 / $20). Cached input was priced at 0.05× and writing to the cache at 1.25× the normal input price.</li>
+      <li>The ranges in brackets show how sure we are of each number (95% confidence).</li>
+      <li>Right or wrong: we checked whether each chat made exactly the changes it should have, like the right refund. We didn't grade the wording of replies.</li>
     </ul>
 
     <h2>Results</h2>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th scope="col">Requests</th><th scope="col">Cost per request (agent / Varlin)</th><th scope="col">Cheaper</th><th scope="col">Mean time (agent / Varlin)</th><th scope="col">Faster</th></tr>
+          <tr><th scope="col">Requests</th><th scope="col">Cost per request (AI alone / with Varlin)</th><th scope="col">Cheaper</th><th scope="col">Average time (AI alone / with Varlin)</th><th scope="col">Faster</th></tr>
         </thead>
         <tbody>
-          <tr><td>Served by compiled code (99)</td><td>$0.00546 / $0.000077</td><td>70.42× (64.91–76.24)</td><td>5.34 s / 2.58 s</td><td>2.07× (1.95–2.20)</td></tr>
-          <tr><td>Fell back to the agent (36)</td><td>$0.00229 / $0.00222</td><td>1.03× (0.90–1.23)</td><td>2.63 s / 3.71 s</td><td>0.71× (slower)</td></tr>
-          <tr><td>All traffic (317)</td><td>$0.00366 / $0.00199</td><td>1.84× (1.64–2.10)</td><td>3.64 s / 3.34 s</td><td>1.09× (1.03–1.16)</td></tr>
+          <tr><td>Handled by Varlin's code (99)</td><td>$0.00546 / $0.000077</td><td>70.42× (64.91–76.24)</td><td>5.34 s / 2.58 s</td><td>2.07× (1.95–2.20)</td></tr>
+          <tr><td>Sent back to the AI (36)</td><td>$0.00229 / $0.00222</td><td>1.03× (0.90–1.23)</td><td>2.63 s / 3.71 s</td><td>0.71× (slower)</td></tr>
+          <tr><td>All requests (317)</td><td>$0.00366 / $0.00199</td><td>1.84× (1.64–2.10)</td><td>3.64 s / 3.34 s</td><td>1.09× (1.03–1.16)</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Tokens per request served by compiled code: 9,509 for the agent alone, 2,273 with Varlin (4.18× fewer, 4.09–4.28).</p>
-    <p>Correct writes: 300/300 conversations for the agent alone, and 300/300 with Varlin. One-time costs for this run: compiling $0.30, judge evaluation $0.0033, shadow checks $0.0095.</p>
+    <p>AI usage per request handled by Varlin's code: 9,509 tokens for the AI alone, 2,273 with Varlin (4.18× less, 4.09–4.28).</p>
+    <p>Right actions: 300 out of 300 chats for the AI alone, and 300 out of 300 with Varlin. One-time costs for this test: writing the code $0.30, checking the request checkers $0.0033, testing the code $0.0095.</p>
 
-    <h2>Limitations</h2>
+    <h2>What this test doesn't show</h2>
     <ul>
-      <li>One run, on one synthetic shop, with three promoted workflows and an assumed traffic mix. Not real customer traffic.</li>
-      <li>The headline 70×, ~2× and 4.2× figures cover only requests served by compiled code. They exclude the cost and time of fallbacks, the one-time compile cost, and Varlin's own pricing.</li>
-      <li>Cost counts model tokens only, not compute, storage or review time.</li>
-      <li>Tool latency was simulated.</li>
-      <li>Only writes were graded, not the wording of replies.</li>
-      <li>The run used an earlier build of Varlin than the current one.</li>
+      <li>It was one test, on one pretend shop, with three kinds of request switched on and a mix of chats we chose. It wasn't real customer traffic.</li>
+      <li>The 70×, 2× and 4.2× numbers only count requests handled by Varlin's code. They leave out requests sent back to the AI, the one-time cost of writing the code, and Varlin's own price.</li>
+      <li>Cost only counts AI usage, not servers, storage or the time spent reviewing code.</li>
+      <li>Tool delays were simulated, not real.</li>
+      <li>We only checked the actions taken, not the wording of replies.</li>
+      <li>The test used an earlier version of Varlin than the current one.</li>
     </ul>
   </main>
 
@@ -99,7 +109,7 @@
     <span>&copy; 2026 Varlin, Inc.</span>
     <nav class="foot-links" aria-label="Footer">
       <a href="/privacy/">Privacy Policy</a>
-      <a href="/methodology/" aria-current="page">Methodology</a>
+      <a href="/methodology/" aria-current="page">How We Tested</a>
       <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
       <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
     </nav>
