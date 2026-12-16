@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=13">
 
 <script type="application/ld+json">
 {
@@ -61,6 +61,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Varlin sits between your app and your agent and records each request. When the agent keeps running the same tool-calling procedure, Varlin has a model write a small Python function for it and tests it against the recorded runs. Once a person approves it, matching requests run that code instead of the agent's step-by-step planning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How hard is it to integrate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not hard. Varlin drops in front of the agent you already have, so you keep your agent, prompts and tools as they are. It works with agents built on the OpenAI or Anthropic SDKs, LangGraph, or any Python function, and with tools that are Python functions or REST endpoints. It starts in shadow mode, so nothing changes for your customers until you approve and promote a compiled path."
       }
     },
     {
@@ -105,14 +113,6 @@
     },
     {
       "@type": "Question",
-      "name": "Which frameworks and models do you support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Agents built with the OpenAI or Anthropic SDKs, LangGraph with LangChain tools, or any Python function; tools as Python functions or REST endpoints; state in SQLite, or Postgres for several servers. Varlin's own routing, judging and compiling calls use Anthropic's Claude models."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What data leaves my environment?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -142,14 +142,6 @@
         "@type": "Answer",
         "text": "The intro call is free. Pilot and paid terms depend on your workflows, and we'll go through them on the call or by email at hello@varlin.dev."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "Who is behind Varlin?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Varlin is built by a solo technical founder. Reach us at hello@varlin.dev."
-      }
     }
   ]
 }
@@ -165,10 +157,7 @@
     <a class="logo" href="#top" aria-label="Varlin">
       <span aria-hidden="true">V<span class="lam">V</span>RLIN</span>
     </a>
-    <nav class="top-links" aria-label="Contact">
-      <a class="contact" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
-      <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
-    </nav>
+    <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
   </header>
 
   <main>
@@ -232,7 +221,7 @@
           <div class="v v-guard" aria-hidden="true"><span class="lane-main"></span><span class="lane-fb"></span><span class="gate"></span><span class="dot a"></span><span class="dot b"></span><span class="lbl">agent</span></div>
         </article>
       </div>
-      <p class="footnote"><a href="/media/varlin_explainer.mp4" target="_blank" rel="noopener">Watch the demo video</a></p>
+      <p class="footnote"><a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Watch the demo video</a></p>
     </section>
 
     <section class="container" id="research">
@@ -253,28 +242,20 @@
 
     <section class="container" id="integrate">
       <h2>Drops in front of the agent you already have.</h2>
-      <div class="hub" role="img" aria-label="Varlin sits between your agent (OpenAI, Anthropic, LangGraph and LangChain, or any Python function) and your tools (Python functions or REST endpoints), with state in SQLite, or Postgres for several servers.">
+      <div class="hub" role="img" aria-label="Varlin sits between your agent and your tools. Your agent and tools stay exactly as they are.">
         <div class="node n-agent">
-          <p class="node-k">Agents</p>
-          <ul class="pills"><li>OpenAI</li><li>Anthropic</li><li>LangGraph</li><li>LangChain</li><li>Any Python function</li></ul>
+          <p class="node-k">Your agent</p>
+          <p class="node-txt">Stays exactly as it is.</p>
         </div>
         <div class="wire w-left"><i></i></div>
-        <div class="hub-mid">
-          <div class="node n-core">
-            <p class="core-logo">V<span class="lam">V</span>RLIN</p>
-            <p class="core-sub">routes · compiles · guards</p>
-          </div>
-          <div class="wire w-down"><i></i></div>
-          <div class="node n-state">
-            <p class="node-k">State</p>
-            <ul class="pills"><li>SQLite</li><li>Postgres</li></ul>
-            <p class="node-note">Postgres for several servers</p>
-          </div>
+        <div class="node n-core">
+          <p class="core-logo">V<span class="lam">V</span>RLIN</p>
+          <p class="core-sub">learns your repeat work</p>
         </div>
-        <div class="wire w-right"><i></i><i></i></div>
+        <div class="wire w-right"><i></i></div>
         <div class="node n-tools">
-          <p class="node-k">Tools</p>
-          <ul class="pills"><li>Python functions</li><li>REST endpoints</li></ul>
+          <p class="node-k">Your tools</p>
+          <p class="node-txt">No changes needed.</p>
         </div>
       </div>
     </section>
@@ -285,6 +266,10 @@
         <details>
           <summary><h3>What does Varlin actually do?</h3></summary>
           <p>Varlin sits between your app and your agent and records each request. When the agent keeps running the same tool-calling procedure, Varlin has a model write a small Python function for it and tests it against the recorded runs. Once a person approves it, matching requests run that code instead of the agent's step-by-step planning.</p>
+        </details>
+        <details>
+          <summary><h3>How hard is it to integrate?</h3></summary>
+          <p>Not hard. Varlin drops in front of the agent you already have, so you keep your agent, prompts and tools as they are. It works with agents built on the OpenAI or Anthropic SDKs, LangGraph, or any Python function, and with tools that are Python functions or REST endpoints. It starts in shadow mode, so nothing changes for your customers until you approve and promote a compiled path.</p>
         </details>
         <details>
           <summary><h3>How is this different from response or semantic caching?</h3></summary>
@@ -307,10 +292,6 @@
           <p>If your system prompt, tool set or policy version changes, paths built for the old version stop serving until they're recompiled. Within a path, guards hand unfamiliar inputs back to the agent, and Varlin switches a path off automatically if its hand-back rate spikes.</p>
         </details>
         <details>
-          <summary><h3>Which frameworks and models do you support?</h3></summary>
-          <p>Agents built with the OpenAI or Anthropic SDKs, LangGraph with LangChain tools, or any Python function; tools as Python functions or REST endpoints; state in SQLite, or Postgres for several servers. Varlin's own routing, judging and compiling calls use Anthropic's Claude models.</p>
-        </details>
-        <details>
           <summary><h3>What data leaves my environment?</h3></summary>
           <p>Traces and state stay in your own storage. Varlin's model calls go to Anthropic under your API key: routing sees the last few messages with emails and long numbers masked, and compiling sends full example conversations and tool arguments, unredacted.</p>
         </details>
@@ -326,44 +307,15 @@
           <summary><h3>How much does it cost?</h3></summary>
           <p>The intro call is free. Pilot and paid terms depend on your workflows, and we'll go through them on the call or by email at hello@varlin.dev.</p>
         </details>
-        <details>
-          <summary><h3>Who is behind Varlin?</h3></summary>
-          <p>Varlin is built by a solo technical founder. Reach us at hello@varlin.dev.</p>
-        </details>
       </div>
     </section>
 
     <section class="container" id="book">
-      <div class="dx">
-        <div class="dx-copy">
-          <h2>Book a 20-minute call</h2>
-          <ul class="dx-steps">
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v5M16 3v5"/></svg></span><p>Pick a time that suits you. No prep needed.</p></li>
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><p>Tell us which workflows your agents run over and over.</p></li>
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><p>We'll tell you honestly whether Varlin can make them faster and cheaper.</p></li>
-          </ul>
-          <a class="btn primary dx-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
-        </div>
-
-        <form class="card dx-form" id="dx-form" action="https://formspree.io/f/xyewooaq" method="POST">
-          <p class="dx-alt">Prefer email? Send us a note.</p>
-          <input type="hidden" name="_subject" value="Website enquiry">
-          <div class="field">
-            <label for="dx-email">Work email</label>
-            <input id="dx-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-          </div>
-          <div class="field">
-            <label for="dx-company">Company</label>
-            <input id="dx-company" name="company" type="text" autocomplete="organization" placeholder="Company name">
-          </div>
-          <div class="field">
-            <label for="dx-workflow">What does your agent do? <span class="opt">(optional)</span></label>
-            <textarea id="dx-workflow" name="workflow" rows="3" placeholder="For example: refund handling, invoice matching, QA automation"></textarea>
-          </div>
-          <button class="btn ghost" type="submit">Send message</button>
-          <p class="form-msg" id="dx-msg" role="status" aria-live="polite"></p>
-          <p class="form-note">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
-        </form>
+      <div class="book">
+        <h2>Book a 20-minute call</h2>
+        <p class="book-sub">Tell us which workflows your agents repeat, and we'll tell you honestly whether Varlin can make them faster and cheaper.</p>
+        <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
+        <p class="book-alt">Or email <a href="mailto:hello@varlin.dev">hello@varlin.dev</a></p>
       </div>
     </section>
 
@@ -374,7 +326,7 @@
     <nav class="foot-links" aria-label="Footer">
       <a href="/privacy/">Privacy Policy</a>
       <a href="/methodology/">Methodology</a>
-      <a href="/media/varlin_explainer.mp4" target="_blank" rel="noopener">Demo Video</a>
+      <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
       <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
     </nav>
   </footer>
