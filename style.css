@@ -135,12 +135,24 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .footnote { margin-top: 28px; max-width: 78ch; font-size: .9rem; color: var(--muted); }
 
 /* Book a call */
-.book { display: grid; justify-items: center; text-align: center; }
-.book h2 { margin-inline: auto; }
+.book { display: grid; justify-items: start; }
 .book-sub { margin-top: 20px; max-width: 52ch; color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .book .btn { margin-top: 32px; }
-.book-alt { margin-top: 18px; font-size: .95rem; color: var(--muted); }
-.book-alt a:hover { color: var(--ink); }
+.book-alt { margin-top: 18px; padding: 0; border: 0; background: none; font: inherit; font-size: .95rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.book-alt:hover, .book-alt[aria-expanded="true"] { color: var(--ink); }
+.dx-form { display: grid; gap: 18px; width: 100%; max-width: 520px; margin-top: 24px; }
+.dx-form[hidden] { display: none; }
+.dx-form .btn { width: 100%; margin-top: 0; }
+.field { display: grid; gap: 7px; }
+.field label { font-size: .9rem; font-weight: 500; }
+.field .opt { color: var(--muted); font-weight: 400; }
+.field input, .field textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); padding: 12px 14px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); background: color-mix(in srgb, var(--bg) 60%, transparent); resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.form-msg { min-height: 1.4em; font-size: .95rem; color: var(--muted); }
+.form-msg:empty { display: none; }
+.form-note { font-size: .85rem; color: var(--muted); }
+.form-note a:hover { color: var(--ink); }
 
 /* Footer */
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 40px 56px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 
 <script type="application/ld+json">
 {
@@ -315,7 +315,25 @@
         <h2>Book a 20-minute call</h2>
         <p class="book-sub">Tell us which workflows your agents repeat, and we'll tell you honestly whether Varlin can make them faster and cheaper.</p>
         <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
-        <p class="book-alt">Or email <a href="mailto:hello@varlin.dev">hello@varlin.dev</a></p>
+        <button class="book-alt" type="button" aria-expanded="false" aria-controls="dx-form">Or send us an email</button>
+        <form class="card dx-form" id="dx-form" action="https://formspree.io/f/xyewooaq" method="POST" hidden>
+          <input type="hidden" name="_subject" value="Website enquiry">
+          <div class="field">
+            <label for="dx-email">Work email</label>
+            <input id="dx-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="dx-company">Company</label>
+            <input id="dx-company" name="company" type="text" autocomplete="organization" placeholder="Company name">
+          </div>
+          <div class="field">
+            <label for="dx-message">Message <span class="opt">(optional)</span></label>
+            <textarea id="dx-message" name="message" rows="3" placeholder="What does your agent do?"></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send</button>
+          <p class="form-msg" id="dx-msg" role="status" aria-live="polite"></p>
+          <p class="form-note">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
+        </form>
       </div>
     </section>
 
