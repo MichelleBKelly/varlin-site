@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://varlin.dev/sitemap.xml
