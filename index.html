@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 
 <script type="application/ld+json">
 {
@@ -129,14 +129,6 @@
     },
     {
       "@type": "Question",
-      "name": "What do you need from me for the Free Trace Diagnostic, and what happens to my traces?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Five to ten staging traces of your agent's runs, with personal data redacted, plus a short note on what the agent does. We use them only to prepare your report and delete them within 30 days of sending it, or sooner on request."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Is Varlin production-ready?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -148,7 +140,7 @@
       "name": "How much does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Trace Diagnostic is free. Pilot and paid terms are discussed directly: email hello@varlin.dev."
+        "text": "The intro call is free. Pilot and paid terms depend on your workflows, and we'll go through them on the call or by email at hello@varlin.dev."
       }
     },
     {
@@ -173,7 +165,10 @@
     <a class="logo" href="#top" aria-label="Varlin">
       <span aria-hidden="true">V<span class="lam">V</span>RLIN</span>
     </a>
-    <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+    <nav class="top-links" aria-label="Contact">
+      <a class="contact" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
+      <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+    </nav>
   </header>
 
   <main>
@@ -182,7 +177,7 @@
       <h1>Your agents shouldn't re-plan the same workflow on every run.</h1>
       <p class="lede">Angel-backed. Varlin stops agents from rethinking repeat work, for faster, cheaper, deterministic workflows.</p>
       <div class="cta">
-        <a class="btn primary" href="#diagnostic">Request a Free Trace Diagnostic</a>
+        <a class="btn primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a 20-min call</a>
         <a class="btn ghost" href="#how">How It Works</a>
       </div>
     </section>
@@ -323,16 +318,12 @@
           <p>From one internal run on December 2, 2026: 300 synthetic conversations in a mock support shop, with live Claude models and simulated tool latency. The 70×, ~2× and 4.2× figures cover only requests served by compiled code; across all traffic in that run, Varlin was 1.84× cheaper. Full details are in the <a href="/methodology/">methodology</a>.</p>
         </details>
         <details>
-          <summary><h3>What do you need from me for the Free Trace Diagnostic, and what happens to my traces?</h3></summary>
-          <p>Five to ten staging traces of your agent's runs, with personal data redacted, plus a short note on what the agent does. We use them only to prepare your report and delete them within 30 days of sending it, or sooner on request.</p>
-        </details>
-        <details>
           <summary><h3>Is Varlin production-ready?</h3></summary>
           <p>Not yet. Varlin is early, and we're starting with a small number of design partners in shadow mode, where your agent keeps serving every customer. We'll walk you through data handling before you share anything.</p>
         </details>
         <details>
           <summary><h3>How much does it cost?</h3></summary>
-          <p>The Trace Diagnostic is free. Pilot and paid terms are discussed directly: email hello@varlin.dev.</p>
+          <p>The intro call is free. Pilot and paid terms depend on your workflows, and we'll go through them on the call or by email at hello@varlin.dev.</p>
         </details>
         <details>
           <summary><h3>Who is behind Varlin?</h3></summary>
@@ -341,18 +332,21 @@
       </div>
     </section>
 
-    <section class="container" id="diagnostic">
+    <section class="container" id="book">
       <div class="dx">
         <div class="dx-copy">
-          <h2>Start with a Free Trace Diagnostic</h2>
+          <h2>Book a 20-minute call</h2>
           <ul class="dx-steps">
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span><p>Send 5–10 staging traces with personal data redacted. We use them only for your report and delete them within 30 days of sending it, or sooner on request.</p></li>
-            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><p>Get a 1-page report with estimated savings.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v5M16 3v5"/></svg></span><p>Pick a time that suits you. No prep needed.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><p>Tell us which workflows your agents run over and over.</p></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><p>We'll tell you honestly whether Varlin can make them faster and cheaper.</p></li>
           </ul>
+          <a class="btn primary dx-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ32j3wxvsVXVB4va9doXFexPRHOG7T3gc2izx8C3KJNsx4Rm_lsHywisSg4mMcFLiYYL2Jpy9zD?gv=true" target="_blank" rel="noopener">Book a call</a>
         </div>
 
         <form class="card dx-form" id="dx-form" action="https://formspree.io/f/xyewooaq" method="POST">
-          <input type="hidden" name="_subject" value="Free Trace Diagnostic request">
+          <p class="dx-alt">Prefer email? Send us a note.</p>
+          <input type="hidden" name="_subject" value="Website enquiry">
           <div class="field">
             <label for="dx-email">Work email</label>
             <input id="dx-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
@@ -365,7 +359,7 @@
             <label for="dx-workflow">What does your agent do? <span class="opt">(optional)</span></label>
             <textarea id="dx-workflow" name="workflow" rows="3" placeholder="For example: refund handling, invoice matching, QA automation"></textarea>
           </div>
-          <button class="btn primary" type="submit">Request a Free Trace Diagnostic</button>
+          <button class="btn ghost" type="submit">Send message</button>
           <p class="form-msg" id="dx-msg" role="status" aria-live="polite"></p>
           <p class="form-note">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
         </form>

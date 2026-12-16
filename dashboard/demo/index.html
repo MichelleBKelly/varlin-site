@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080a0f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src http://127.0.0.1:* http://localhost:*; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Varlin demo</title>
+<meta name="description" content="Varlin, live: an agent's repeated workflow becomes guarded Python, approved by a person.">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/dashboard/app.css?v=2">
+<link rel="stylesheet" href="/dashboard/demo/demo.css?v=1">
+</head>
+<body>
+<div class="page">
+  <header class="top container">
+    <a class="logo" href="/" aria-label="Varlin home">
+      <span aria-hidden="true">V<span class="lam">V</span>RLIN</span>
+    </a>
+    <span id="mode"></span>
+  </header>
+
+  <main class="container dash demo">
+    <nav aria-label="Demo steps"><ol id="steps" class="steps"></ol></nav>
+    <p id="status" class="note" role="status" aria-live="polite"></p>
+    <section id="stage" class="stage" aria-live="polite"></section>
+    <div class="controls">
+      <button id="restart" class="btn" type="button" title="Start over (R)">Restart</button>
+      <span id="busy" class="busy" aria-live="polite"></span>
+      <button id="next" class="btn primary" type="button" title="Next (right arrow)">Next →</button>
+    </div>
+  </main>
+</div>
+<script src="/dashboard/demo/demo.js?v=1"></script>
+</body>
+</html>

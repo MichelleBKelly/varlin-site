@@ -120,7 +120,7 @@
   requestAnimationFrame(frame);
 })();
 
-/* Submit the diagnostic form without leaving the page */
+/* Submit the contact form without leaving the page */
 (function () {
   var form = document.getElementById('dx-form');
   if (!form) { return; }
@@ -142,9 +142,9 @@
       form.reset();
       form.querySelectorAll('.field').forEach(function (field) { field.hidden = true; });
       button.hidden = true;
-      msg.textContent = 'Submitted';
+      msg.textContent = 'Thanks, we\'ll be in touch.';
     } catch (error) {
-      msg.textContent = 'Could not send your request. Please try again.';
+      msg.textContent = 'Could not send your message. Please try again.';
     } finally {
       button.disabled = false;
     }
