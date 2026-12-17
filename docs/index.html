@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080a0f">
+
+<title>Using Varlin | Varlin Docs</title>
+<meta name="description" content="What Varlin does, how it works, and how to go from watching your AI agent to running routine requests on approved code.">
+<link rel="canonical" href="https://varlin.dev/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Varlin">
+<meta property="og:title" content="Using Varlin | Varlin Docs">
+<meta property="og:description" content="What Varlin does, how it works, and how to go from watching your AI agent to running routine requests on approved code.">
+<meta property="og:url" content="https://varlin.dev/docs/">
+<meta property="og:image" content="https://varlin.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=23">
+</head>
+<body id="top">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="nav-wrap container">
+    <nav class="bar" aria-label="Main">
+      <a class="bar-logo" href="/" aria-label="Varlin home">
+        <svg class="mark" viewBox="0 41 308 260" width="30" height="26" fill="#fff" aria-hidden="true"><path d="M263.9 299.0C253.2 297.7 252.7 297.1 247.0 279.1C244.3 270.5 233.5 233.8 223.1 197.5C197.4 108.1 197.4 108.0 195.2 110.6C193.9 111.9 190.7 121.3 185.0 140.4C176.1 169.8 173.4 173.8 152.2 189.2C128.2 206.6 124.0 208.7 124.0 203.1C124.0 199.1 165.4 53.7 167.7 49.8C168.7 48.0 171.1 45.7 173.0 44.5C176.2 42.7 178.2 42.5 196.0 42.5C217.9 42.5 221.0 43.3 223.5 49.3C224.9 52.8 272.0 189.5 293.6 252.8C301.0 274.4 307.0 293.2 307.0 294.5C307.0 295.9 306.1 297.4 304.9 298.0C302.3 299.4 272.7 300.2 263.9 299.0ZM96.0 297.1C89.6 296.2 86.5 294.7 85.0 292.0C82.9 288.0 1.0 51.6 1.0 49.4C1.0 45.0 3.1 44.5 23.4 44.2C55.8 43.6 57.1 44.1 61.9 59.8C63.6 65.1 75.0 104.1 87.4 146.5C99.7 188.9 110.2 224.4 110.6 225.5C112.8 231.7 117.4 232.5 126.5 228.1C134.8 224.2 153.6 211.4 171.9 197.1C187.8 184.8 193.4 181.1 194.6 182.3C195.3 183.0 184.4 205.8 158.5 258.2C142.9 289.6 140.2 293.7 133.1 295.9C128.2 297.3 103.4 298.1 96.0 297.1Z"/></svg>
+      </a>
+      <div class="bar-links" id="bar-links">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <a class="btn primary bar-cta" href="/book/">Book a demo</a>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="bar-links" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <div class="container docs">
+    <aside class="docs-side" aria-label="Docs">
+      <p>Using Varlin</p>
+      <ul>
+        <li><a href="/docs/" aria-current="page">Overview</a></li>
+        <li><a href="/docs/#how">How it works</a></li>
+        <li><a href="/docs/#terms">Key terms</a></li>
+        <li><a href="/docs/#weeks">Your first weeks</a></li>
+        <li><a href="/docs/#dashboard">Your dashboard</a></li>
+        <li><a href="/docs/#live">Going live</a></li>
+        <li><a href="/docs/#off">Switching it off</a></li>
+        <li><a href="/docs/#changes">When your agent changes</a></li>
+        <li><a href="/docs/#data">Your data</a></li>
+      </ul>
+      <p>Reference</p>
+      <ul>
+        <li><a href="/docs/reference/">Commands</a></li>
+        <li><a href="/docs/reference/#request-modes">Request modes</a></li>
+        <li><a href="/docs/reference/#workflow-modes">Workflow modes</a></li>
+        <li><a href="/docs/reference/#shadow">Shadow results</a></li>
+        <li><a href="/docs/reference/#savings">Savings and payback</a></li>
+        <li><a href="/docs/reference/#alerts">Alerts</a></li>
+        <li><a href="/docs/reference/#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </aside>
+    <main class="doc">
+      <p class="eyebrow">Using Varlin</p>
+      <h1>Varlin docs</h1>
+      <p class="intro">Varlin is now set up in front of your AI agent. It records how your agent handles requests, finds the workflows it keeps repeating, and tests code for them next to your agent. Nothing reaches your customers until someone on your team approves it. This page covers what happens next and what you control.</p>
+      <p>Every command below ends with <code>--app varlin_setup:vr</code>, which points at the setup file we made together.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol>
+        <li><strong>Record.</strong> Every request still goes to your agent, and Varlin records the steps it takes.</li>
+        <li><strong>Learn.</strong> Every few hundred requests, Varlin compiles workflows your agent keeps repeating into plain Python, in the background.</li>
+        <li><strong>Shadow.</strong> New code runs next to your agent on the same requests and never acts. Varlin compares what it would have done with what your agent did.</li>
+        <li><strong>Go live.</strong> Someone on your team reads the code and approves its exact fingerprint, starting with a small share of traffic.</li>
+        <li><strong>Hand back.</strong> If live code meets something unexpected, it hands the request to your agent with a note of what it already did.</li>
+      </ol>
+
+      <h2 id="terms">Key terms</h2>
+      <dl>
+        <dt>Workflow</dt><dd>One kind of request your agent keeps handling the same way, such as <code>refund_or_store_credit</code>.</dd>
+        <dt>Shadow</dt><dd>Testing mode: the code runs beside your agent and never acts.</dd>
+        <dt>Judge</dt><dd>A workflow's safety check, which decides whether a request is really the routine kind before the code takes it.</dd>
+        <dt>Hand-back</dt><dd>The code passes a request to your agent, with a note of what it already did. The safe outcome, not an error.</dd>
+        <dt>Promote and rollout</dt><dd>Promoting turns a workflow on for a share of its traffic; rollout widens it. The rest is still compared in shadow.</dd>
+      </dl>
+
+      <h2 id="weeks">Your first weeks</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">When</th><th scope="col">What happens</th><th scope="col">What you do</th></tr></thead>
+        <tbody>
+          <tr><td>Days 1 to 3</td><td>Traffic is recorded and repeated workflows appear.</td><td>Nothing. <code>suggest</code> shows what's been found.</td></tr>
+          <tr><td>Days 3 to 14</td><td>Workflows run in shadow. Nothing changes for customers.</td><td>Check the dashboard now and then.</td></tr>
+          <tr><td>Before going live</td><td>Each workflow's judge is tested on real messages.</td><td>Label 100+ messages per workflow.</td></tr>
+          <tr><td>Go live</td><td>A workflow with a clean record starts on a small share of traffic.</td><td>Review and promote it.</td></tr>
+          <tr><td>After</td><td>Hand-back spikes switch a workflow off by itself.</td><td>Widen the share, and check savings weekly.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="dashboard">Your dashboard</h2>
+<pre><code>python -m varlin dashboard --app varlin_setup:vr</code></pre>
+      <p>Open the address it prints, which starts with <code>http://127.0.0.1</code>. The dashboard runs on that machine: nothing is sent to varlin.dev, and only that machine can open it. It shows each workflow's shadow record, what needs attention, and your savings.</p>
+      <p><strong>If Varlin runs on a server</strong>, the command also prints an <code>ssh -L</code> line. Run it on your own computer, then open the printed address in your browser there.</p>
+      <p>To share your numbers with us, make a file: counts, modes and costs only, no customer data.</p>
+<pre><code>python -m varlin metrics --out metrics.json --app varlin_setup:vr</code></pre>
+
+      <h2 id="live">Going live</h2>
+      <p>A workflow is ready when it has <strong>300+ clean shadow runs with no mismatches</strong>, its judge has passed on <strong>100+ labelled real messages</strong> with no risky one getting through, and every tool it uses that changes things has a write limit. With no mismatches in 300 runs you can be about 95% sure the real rate is under 1%. For workflows that move money, wait for more.</p>
+      <ol>
+        <li><strong>Test the judge.</strong> One JSON per line: <code>{"text": "...", "expect": "normal"}</code>, or <code>"OTHER"</code> for messages it must turn away.
+<pre><code>python -m varlin judge-eval refund_or_store_credit --cases labelled.jsonl --app varlin_setup:vr</code></pre></li>
+        <li><strong>Read the code.</strong> <code>review</code> prints it with its sha256, the changes it can make, and anything worth a second look, such as values that look like customer data.
+<pre><code>python -m varlin review refund_or_store_credit --app varlin_setup:vr</code></pre></li>
+        <li><strong>Promote that exact version</strong>, on a small share of traffic:
+<pre><code>python -m varlin promote refund_or_store_credit --sha256 &lt;from review&gt; --by "Your name" --percent 5 --app varlin_setup:vr</code></pre></li>
+        <li><strong>Widen it</strong> while the record stays clean:
+<pre><code>python -m varlin rollout refund_or_store_credit 50 --by "Your name" --app varlin_setup:vr</code></pre></li>
+      </ol>
+      <p>Every change is in the audit trail, with who made it and when: <code>python -m varlin history --app varlin_setup:vr</code>.</p>
+
+      <h2 id="off">Switching it off</h2>
+<pre><code>python -m varlin disable refund_or_store_credit --by "Your name" --app varlin_setup:vr   # one workflow
+python -m varlin bypass on --by "Your name" --app varlin_setup:vr                        # all of Varlin
+python -m varlin bypass off --by "Your name" --app varlin_setup:vr                       # back on</code></pre>
+      <p><code>disable</code> sends one workflow's traffic straight back to your agent, instantly. <code>bypass on</code> switches Varlin off on every server within 2 seconds: requests go straight to your agent and nothing is recorded. Setting <code>VARLIN_BYPASS=1</code> does the same for one process. If Varlin can't read its own database, it switches itself off.</p>
+
+      <h2 id="changes">When your agent changes</h2>
+      <p>If you change your agent's prompt or tools, workflows built for the old version are marked <em>stale</em> and stop running; requests go to your agent. Run <code>learn</code> to rebuild them. The new versions start in shadow with a clean record.</p>
+<pre><code>python -m varlin learn --app varlin_setup:vr</code></pre>
+      <p>If a business rule changes outside the prompt, tell us: we'll bump the policy version in your setup so old workflows go stale too.</p>
+
+      <h2 id="data">Your data</h2>
+      <ul>
+        <li>Varlin's records stay in your own storage.</li>
+        <li>Varlin's own model calls go to Anthropic under your API key: the last few messages of each request with emails and long numbers hidden; the text a judge checks; and, while learning, example conversations with their tool results.</li>
+        <li>To delete one customer's data from every Varlin store, or everything older than a number of days:
+<pre><code>python -m varlin forget --conversation c-123 --request r-9 --app varlin_setup:vr
+python -m varlin purge --days 30 --app varlin_setup:vr</code></pre></li>
+      </ul>
+      <p>See also the <a href="/privacy/">privacy policy</a>.</p>
+      <nav class="doc-next" aria-label="Docs pages"><a class="card" href="/docs/reference/"><span>Next</span>Reference</a></nav>
+    </main>
+  </div>
+
+  <footer class="foot container">
+    <span>&copy; 2026 Varlin, Inc.</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
+      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+      <span class="foot-social"><a href="https://www.linkedin.com/company/varlin-dev" target="_blank" rel="noopener" aria-label="Varlin on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://x.com/varlindev" target="_blank" rel="noopener" aria-label="Varlin on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span>
+    </nav>
+  </footer>
+</div>
+
+<script src="/script.js?v=6"></script>
+<script src="/nav.js?v=4"></script>
+</body>
+</html>

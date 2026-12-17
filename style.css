@@ -251,3 +251,147 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
   .v-shadow .sh-row span, .v-shadow .sh-row b, .v-shadow .verdict { opacity: 1; }
   .wire i { animation: none; opacity: 0; }
 }
+
+/* Top bar. At the top of the page it's an open header with no box, like the original one.
+   Once you scroll, nav.js adds .is-scrolled and it tightens into a .card-style box, pinned to the top. */
+html { scroll-padding-top: 96px; }
+/* The wrapper keeps one fixed height in both states. If it shrank when the bar tightens, the page
+   would jump up, the scroll position would fall back under the threshold and the bar would flip back:
+   that loop is what made it flicker. */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 50;
+  height: calc(2 * clamp(20px, 4vw, 36px) + 54px);
+  padding-top: 0; pointer-events: none;
+  transition: padding .45s cubic-bezier(.2, .8, .2, 1);
+}
+.nav-wrap.is-scrolled { padding-top: 14px; }
+.bar {
+  position: relative; pointer-events: auto;
+  display: flex; align-items: center; gap: 32px;
+  padding: clamp(20px, 4vw, 36px) 0;
+  background: transparent;
+  border: 1px solid transparent; border-radius: 8px;
+  transition: padding .45s cubic-bezier(.2, .8, .2, 1), gap .45s cubic-bezier(.2, .8, .2, 1),
+              background-color .35s, border-color .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s;
+}
+.nav-wrap.is-scrolled .bar {
+  gap: 28px; padding: 10px 10px 10px 22px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-color: var(--line);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.bar-logo { display: flex; align-items: center; margin-right: auto; }
+.bar-logo .mark { height: 1.6rem; transition: height .45s cubic-bezier(.2, .8, .2, 1); }
+.nav-wrap.is-scrolled .bar-logo .mark { height: 1.35rem; }
+.bar-links { display: flex; align-items: center; gap: 32px; transition: gap .45s cubic-bezier(.2, .8, .2, 1); }
+.nav-wrap.is-scrolled .bar-links { gap: 28px; }
+.bar-links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; font-size: 1rem; transition: color .2s, border-color .2s; }
+.bar-links a:hover, .bar-links a:focus-visible { color: var(--ink); border-color: currentColor; }
+.bar-links a[aria-current] { color: var(--ink); }
+.bar-cta { padding: 11px 18px; font-size: 1rem; transition: padding .45s cubic-bezier(.2, .8, .2, 1), opacity .2s; }
+.nav-wrap.is-scrolled .bar-cta { padding: 9px 16px; font-size: .95rem; }
+.bar-toggle {
+  display: none; width: 40px; height: 40px; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); border-radius: 4px;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.bar-toggle span { display: block; width: 16px; height: 1.5px; margin: 4px auto; background: currentColor; transition: transform .2s; }
+.bar-toggle[aria-expanded="true"] span:first-child { transform: translateY(2.75px) rotate(45deg); }
+.bar-toggle[aria-expanded="true"] span:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: bar-in .7s cubic-bezier(.3, 1.35, .6, 1) both; }
+}
+@keyframes bar-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-wrap, .bar, .bar *, .bar-toggle span { transition: none !important; }
+}
+
+@media (max-width: 640px) {
+  .bar, .nav-wrap.is-scrolled .bar { gap: 10px; }
+  .nav-wrap.is-scrolled .bar { padding-left: 18px; }
+  .bar-toggle { display: block; }
+  .bar-links {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s, transform .2s, visibility 0s .2s;
+  }
+  .bar-links.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .bar-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .bar-links a:last-child { border-bottom: 0; }
+  .bar-links a:hover, .bar-links a:focus-visible { border-color: var(--line); }
+}
+
+/* Footer social icons */
+.foot-social { display: inline-flex; align-items: center; gap: 16px; }
+.foot-social a { display: inline-flex; }
+.foot-social svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Docs: sidebar + article */
+.docs { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); padding-block: clamp(32px, 5vw, 56px) var(--pad); }
+.docs-side { position: sticky; top: 104px; align-self: start; max-height: calc(100vh - 128px); overflow-y: auto; font-size: .95rem; }
+.docs-side p { margin: 24px 0 8px; font-weight: 500; color: var(--ink); }
+.docs-side p:first-child { margin-top: 0; }
+.docs-side ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.docs-side a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.35; transition: color .2s; }
+.docs-side a:hover { color: var(--ink); }
+.docs-side a[aria-current] { color: var(--ink); border-left-color: var(--ink); }
+.docs-side ul { position: relative; }
+.docs-side .ind { position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--ink); pointer-events: none;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1); }
+.docs-side.has-ind a[aria-current] { border-left-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .docs-side .ind { transition: none; } }
+.docs .doc { padding: 0; }
+.doc h3 { margin-top: 28px; font-size: 1.15rem; }
+.doc ol { margin: 14px 0 0; padding-left: 1.3em; color: color-mix(in srgb, var(--ink) 90%, transparent); }
+.doc ol li + li { margin-top: 10px; }
+.doc code { font-family: var(--mono); font-size: .88em; }
+.doc pre { margin: 16px 0 0; padding: 16px 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--bg) 85%, transparent); font-size: .9rem; line-height: 1.55; }
+.doc dl { margin: 14px 0 0; }
+.doc dt { margin-top: 16px; font-weight: 500; }
+.doc dd { margin: 4px 0 0; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+.doc .eyebrow { color: var(--muted); font-size: 1rem; }
+.doc .eyebrow + h1 { margin-top: 8px; }
+.doc .card { margin-top: 24px; }
+.doc .card p { margin: 0; }
+.doc-next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.doc-next a { display: block; padding: 20px 24px; text-decoration: none; transition: border-color .2s; }
+.doc-next a:hover { border-color: color-mix(in srgb, var(--ink) 38%, transparent); }
+.doc-next span { display: block; font-size: .9rem; color: var(--muted); }
+.doc-next a:last-child { text-align: right; grid-column: 2; }
+@media (max-width: 860px) {
+  .docs { grid-template-columns: minmax(0, 1fr); }
+  .docs-side { position: static; max-height: none; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .docs-side ul { display: flex; flex-wrap: wrap; gap: 4px 0; border: 0; }
+  .docs-side a { padding: 4px 16px 4px 0; border: 0; }
+  .docs-side a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+  .docs-side .ind { display: none; }
+}
+
+/* Blog: index + post */
+.blog-head { padding-block: clamp(32px, 6vw, 72px) 0; }
+.blog-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.03em; }
+.blog-head .intro { max-width: 52ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.filters .btn { padding: 9px 16px; font-size: .95rem; }
+.filters .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding-block: 32px var(--pad); }
+.post-card { display: flex; flex-direction: column; gap: 10px; min-height: 220px; text-decoration: none; transition: border-color .2s; }
+.post-card:hover { border-color: color-mix(in srgb, var(--ink) 38%, transparent); }
+.post-card h2 { font-size: 1.45rem; max-width: none; }
+.post-card p { color: var(--muted); font-size: 1rem; }
+.post-card .meta { margin-top: auto; }
+.meta { font-size: .9rem; color: var(--muted); }
+.tag { font-size: .95rem; color: var(--muted); }
+.posts-empty { color: var(--muted); }
+.post .tag + h1 { margin-top: 8px; }
+.post .meta { margin-top: 16px; }
+.post .back { display: inline-block; margin-bottom: 24px; color: var(--muted); text-decoration: none; font-size: .95rem; }
+.post .back:hover { color: var(--ink); }
+@media (max-width: 520px) {
+  .bar .btn, .filters .btn { width: auto; }
+}
+/* Code in the docs uses the full column, so comments aren't cut off */
+.docs .doc > pre, .docs .doc li pre { max-width: none; font-size: .85rem; }

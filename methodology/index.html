@@ -2,121 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#080a0f">
-
 <title>How We Tested | Varlin</title>
-<meta name="description" content="How we tested Varlin: what we ran, how we measured it, the results, and what the test doesn't show.">
-<link rel="canonical" href="https://varlin.dev/methodology/">
-
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=10">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://varlin.dev/blog/how-we-tested/">
+<meta http-equiv="refresh" content="0; url=/blog/how-we-tested/">
+<script>location.replace("/blog/how-we-tested/" + location.hash);</script>
 </head>
-<body id="top">
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
-
-<div class="page">
-
-  <header class="top container">
-    <a class="logo" href="/" aria-label="Varlin home">
-      <svg class="mark" viewBox="0 41 308 260" width="30" height="26" fill="#fff" aria-hidden="true"><path d="M263.9 299.0C253.2 297.7 252.7 297.1 247.0 279.1C244.3 270.5 233.5 233.8 223.1 197.5C197.4 108.1 197.4 108.0 195.2 110.6C193.9 111.9 190.7 121.3 185.0 140.4C176.1 169.8 173.4 173.8 152.2 189.2C128.2 206.6 124.0 208.7 124.0 203.1C124.0 199.1 165.4 53.7 167.7 49.8C168.7 48.0 171.1 45.7 173.0 44.5C176.2 42.7 178.2 42.5 196.0 42.5C217.9 42.5 221.0 43.3 223.5 49.3C224.9 52.8 272.0 189.5 293.6 252.8C301.0 274.4 307.0 293.2 307.0 294.5C307.0 295.9 306.1 297.4 304.9 298.0C302.3 299.4 272.7 300.2 263.9 299.0ZM96.0 297.1C89.6 296.2 86.5 294.7 85.0 292.0C82.9 288.0 1.0 51.6 1.0 49.4C1.0 45.0 3.1 44.5 23.4 44.2C55.8 43.6 57.1 44.1 61.9 59.8C63.6 65.1 75.0 104.1 87.4 146.5C99.7 188.9 110.2 224.4 110.6 225.5C112.8 231.7 117.4 232.5 126.5 228.1C134.8 224.2 153.6 211.4 171.9 197.1C187.8 184.8 193.4 181.1 194.6 182.3C195.3 183.0 184.4 205.8 158.5 258.2C142.9 289.6 140.2 293.7 133.1 295.9C128.2 297.3 103.4 298.1 96.0 297.1Z"/></svg>
-    </a>
-    <a class="contact" href="mailto:hello@varlin.dev">hello@varlin.dev</a>
-  </header>
-
-  <main class="container doc">
-    <h1>How we tested</h1>
-    <p class="intro">How we got the numbers on our homepage. This was one internal test, run on December 2, 2026.</p>
-
-    <h2>In short</h2>
-    <ul>
-      <li>We built a pretend online shop with made-up customers and orders. No real money or customer data was used.</li>
-      <li>We sent the same 300 made-up support chats to an AI agent on its own, and to the same agent with Varlin in front of it.</li>
-      <li>On routine requests that Varlin's code handled, it was about 70× cheaper and 2× faster.</li>
-      <li>Counting every request, including unusual ones the AI still handled, Varlin was 1.84× cheaper.</li>
-      <li>Both setups took the right actions in all 300 chats.</li>
-    </ul>
-
-    <h2>What the shop handled</h2>
-    <p>Varlin turned four kinds of request into code. Three passed testing and were switched on:</p>
-    <ul>
-      <li>Refunds or store credit for an order</li>
-      <li>Damaged item reports: open a ticket, add a note, email the customer</li>
-      <li>Address changes, with a confirmation email</li>
-    </ul>
-    <p>The fourth (returning every item in an order) gave different results from the AI during testing, so it was never switched on and the AI kept handling it.</p>
-
-    <h2>Which AI models we used</h2>
-    <ul>
-      <li>The AI agent: <code>claude-sonnet-5-5</code>, with prompt caching on. The same agent was used in both setups.</li>
-      <li>Varlin's request sorter and checker: <code>claude-haiku-5-5</code>, default effort.</li>
-      <li>Varlin's code writer: <code>claude-opus-5-5</code>.</li>
-    </ul>
-    <p>Both setups used the same tools, with the same built-in delays to act like real tools.</p>
-
-    <h2>The test chats</h2>
-    <p>300 made-up conversations, with 317 requests in total (some chats had two questions). Each customer message was written by <code>claude-haiku-5-5</code> in a different style from a script. 49 of the 667 messages written during the whole run didn't pass our checks, so we used a standard template message instead.</p>
-    <p>The chats covered refunds, two-step refunds, returns, damaged items, address changes, order status questions and general questions. We also included fraud attempts, threats and messages asking for several things at once, which should go back to the AI. We chose this mix ourselves; it isn't based on real customer traffic.</p>
-    <p>Before the test, Varlin learned from a separate set of chats, wrote its code, checked each request checker on 20 labelled examples (it had to wrongly accept none), and tested the code next to the AI. To save time, we used a shorter testing step than Varlin normally requires (10 test runs instead of 50), and the person running the test approved the code instead of a separate reviewer.</p>
-
-    <h2>Requests sent back to the AI</h2>
-    <p>In 36 of the 300 chats, Varlin's code started a request and then handed it back to the AI (36 of the 317 requests).</p>
-
-    <h2>How we measured</h2>
-    <ul>
-      <li>Every chat ran through both setups, taking turns on which went first.</li>
-      <li>Speed: the real time each request took. Tools were slowed down to act like real ones: about 150&nbsp;ms to look something up and 300&nbsp;ms to make a change.</li>
-      <li>Cost: the AI usage each request needed, priced at Anthropic's list prices on December 1, 2026 (per million tokens in / out: Sonnet $2 / $10, Haiku $0.10 / $0.50, Opus $4 / $20). Cached input was priced at 0.05× and writing to the cache at 1.25× the normal input price.</li>
-      <li>The ranges in brackets show how sure we are of each number (95% confidence).</li>
-      <li>Right or wrong: we checked whether each chat made exactly the changes it should have, like the right refund. We didn't grade the wording of replies.</li>
-    </ul>
-
-    <h2>Results</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Requests</th><th scope="col">Cost per request (AI alone / with Varlin)</th><th scope="col">Cheaper</th><th scope="col">Average time (AI alone / with Varlin)</th><th scope="col">Faster</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Handled by Varlin's code (99)</td><td>$0.00546 / $0.000077</td><td>70.42× (64.91–76.24)</td><td>5.34 s / 2.58 s</td><td>2.07× (1.95–2.20)</td></tr>
-          <tr><td>Sent back to the AI (36)</td><td>$0.00229 / $0.00222</td><td>1.03× (0.90–1.23)</td><td>2.63 s / 3.71 s</td><td>0.71× (slower)</td></tr>
-          <tr><td>All requests (317)</td><td>$0.00366 / $0.00199</td><td>1.84× (1.64–2.10)</td><td>3.64 s / 3.34 s</td><td>1.09× (1.03–1.16)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>AI usage per request handled by Varlin's code: 9,509 tokens for the AI alone, 2,273 with Varlin (4.18× less, 4.09–4.28).</p>
-    <p>Right actions: 300 out of 300 chats for the AI alone, and 300 out of 300 with Varlin. One-time costs for this test: writing the code $0.30, checking the request checkers $0.0033, testing the code $0.0095.</p>
-
-    <h2>What this test doesn't show</h2>
-    <ul>
-      <li>It was one test, on one pretend shop, with three kinds of request switched on and a mix of chats we chose. It wasn't real customer traffic.</li>
-      <li>The 70×, 2× and 4.2× numbers only count requests handled by Varlin's code. They leave out requests sent back to the AI, the one-time cost of writing the code, and Varlin's own price.</li>
-      <li>Cost only counts AI usage, not servers, storage or the time spent reviewing code.</li>
-      <li>Tool delays were simulated, not real.</li>
-      <li>We only checked the actions taken, not the wording of replies.</li>
-      <li>The test used an earlier version of Varlin than the current one.</li>
-    </ul>
-  </main>
-
-  <footer class="foot container">
-    <span>&copy; 2026 Varlin, Inc.</span>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/methodology/" aria-current="page">How We Tested</a>
-      <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
-      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
-    </nav>
-  </footer>
-
-</div>
-
-<script src="/script.js?v=6"></script>
+<body>
+<p>This page has moved to <a href="/blog/how-we-tested/">varlin.dev/blog/how-we-tested</a>.</p>
 </body>
 </html>

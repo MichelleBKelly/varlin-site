@@ -258,6 +258,13 @@
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (m) { show(validate(m)); say(""); })
           .catch(function () {
+            // Served by `python -m varlin dashboard` itself (same origin): no browser permission is involved.
+            if (src.indexOf(location.origin + "/") === 0) {
+              say("Lost the connection to Varlin. Check that `python -m varlin dashboard` is still running, then reload. " +
+                  "Or run `python -m varlin metrics --out metrics.json` and drop the file here.");
+              drop.hidden = false;
+              return;
+            }
             say("Can't reach Varlin on this computer. If your browser asked to let varlin.dev access devices on your " +
                 "local network, choose Allow (or allow it in the site settings next to the address bar), then reload. " +
                 "Also check that `python -m varlin dashboard` is still running. If your browser or company settings " +

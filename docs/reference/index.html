@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080a0f">
+
+<title>Reference | Varlin Docs</title>
+<meta name="description" content="Varlin command line reference, request and workflow modes, shadow results, savings, alerts and the metrics file format.">
+<link rel="canonical" href="https://varlin.dev/docs/reference/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Varlin">
+<meta property="og:title" content="Reference | Varlin Docs">
+<meta property="og:description" content="Varlin command line reference, request and workflow modes, shadow results, savings, alerts and the metrics file format.">
+<meta property="og:url" content="https://varlin.dev/docs/reference/">
+<meta property="og:image" content="https://varlin.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=23">
+</head>
+<body id="top">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="nav-wrap container">
+    <nav class="bar" aria-label="Main">
+      <a class="bar-logo" href="/" aria-label="Varlin home">
+        <svg class="mark" viewBox="0 41 308 260" width="30" height="26" fill="#fff" aria-hidden="true"><path d="M263.9 299.0C253.2 297.7 252.7 297.1 247.0 279.1C244.3 270.5 233.5 233.8 223.1 197.5C197.4 108.1 197.4 108.0 195.2 110.6C193.9 111.9 190.7 121.3 185.0 140.4C176.1 169.8 173.4 173.8 152.2 189.2C128.2 206.6 124.0 208.7 124.0 203.1C124.0 199.1 165.4 53.7 167.7 49.8C168.7 48.0 171.1 45.7 173.0 44.5C176.2 42.7 178.2 42.5 196.0 42.5C217.9 42.5 221.0 43.3 223.5 49.3C224.9 52.8 272.0 189.5 293.6 252.8C301.0 274.4 307.0 293.2 307.0 294.5C307.0 295.9 306.1 297.4 304.9 298.0C302.3 299.4 272.7 300.2 263.9 299.0ZM96.0 297.1C89.6 296.2 86.5 294.7 85.0 292.0C82.9 288.0 1.0 51.6 1.0 49.4C1.0 45.0 3.1 44.5 23.4 44.2C55.8 43.6 57.1 44.1 61.9 59.8C63.6 65.1 75.0 104.1 87.4 146.5C99.7 188.9 110.2 224.4 110.6 225.5C112.8 231.7 117.4 232.5 126.5 228.1C134.8 224.2 153.6 211.4 171.9 197.1C187.8 184.8 193.4 181.1 194.6 182.3C195.3 183.0 184.4 205.8 158.5 258.2C142.9 289.6 140.2 293.7 133.1 295.9C128.2 297.3 103.4 298.1 96.0 297.1Z"/></svg>
+      </a>
+      <div class="bar-links" id="bar-links">
+        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <a class="btn primary bar-cta" href="/book/">Book a demo</a>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="bar-links" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <div class="container docs">
+    <aside class="docs-side" aria-label="Docs">
+      <p>Using Varlin</p>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/#how">How it works</a></li>
+        <li><a href="/docs/#terms">Key terms</a></li>
+        <li><a href="/docs/#weeks">Your first weeks</a></li>
+        <li><a href="/docs/#dashboard">Your dashboard</a></li>
+        <li><a href="/docs/#live">Going live</a></li>
+        <li><a href="/docs/#off">Switching it off</a></li>
+        <li><a href="/docs/#changes">When your agent changes</a></li>
+        <li><a href="/docs/#data">Your data</a></li>
+      </ul>
+      <p>Reference</p>
+      <ul>
+        <li><a href="/docs/reference/" aria-current="page">Commands</a></li>
+        <li><a href="/docs/reference/#request-modes">Request modes</a></li>
+        <li><a href="/docs/reference/#workflow-modes">Workflow modes</a></li>
+        <li><a href="/docs/reference/#shadow">Shadow results</a></li>
+        <li><a href="/docs/reference/#savings">Savings and payback</a></li>
+        <li><a href="/docs/reference/#alerts">Alerts</a></li>
+        <li><a href="/docs/reference/#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </aside>
+    <main class="doc">
+      <p class="eyebrow">Reference</p>
+      <h1>Reference</h1>
+      <p class="intro">Every command, and what each part of the dashboard means.</p>
+
+      <h2 id="cli">Commands</h2>
+      <p>Run each as <code>python -m varlin &lt;command&gt; --app varlin_setup:vr</code>. <code>--by</code> records who made a change.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>dashboard</code></td><td>Serves your dashboard on this machine.</td></tr>
+          <tr><td><code>status</code></td><td>Each workflow's mode, shadow record and hand-backs.</td></tr>
+          <tr><td><code>suggest</code></td><td>The repeated workflows found so far.</td></tr>
+          <tr><td><code>learn</code></td><td>Compiles new workflows into shadow and rebuilds stale ones.</td></tr>
+          <tr><td><code>judge-eval &lt;workflow&gt; --cases file.jsonl</code></td><td>Tests a workflow's judge on labelled messages.</td></tr>
+          <tr><td><code>review &lt;workflow&gt;</code></td><td>Shows the code, its sha256 and the changes it can make.</td></tr>
+          <tr><td><code>promote &lt;workflow&gt; --sha256 &lt;hash&gt; --by "Name" --percent 5</code></td><td>Turns a workflow on for a share of its traffic.</td></tr>
+          <tr><td><code>rollout &lt;workflow&gt; &lt;percent&gt; --by "Name"</code></td><td>Changes that share.</td></tr>
+          <tr><td><code>disable &lt;workflow&gt;</code></td><td>Sends one workflow's traffic back to your agent, instantly.</td></tr>
+          <tr><td><code>reshadow &lt;workflow&gt;</code></td><td>Puts a workflow back in shadow.</td></tr>
+          <tr><td><code>bypass on|off --by "Name"</code></td><td>Switches all of Varlin off or back on, on every server.</td></tr>
+          <tr><td><code>history</code></td><td>The audit trail: who changed what, when and why.</td></tr>
+          <tr><td><code>economics</code></td><td>Cost and savings per workflow.</td></tr>
+          <tr><td><code>metrics --out file.json</code></td><td>Your dashboard's numbers as a file, to share with us.</td></tr>
+          <tr><td><code>unknown-writes</code></td><td>Changes whose outcome is unknown: check each one by hand.</td></tr>
+          <tr><td><code>forget --conversation &lt;id&gt; --request &lt;id&gt;</code></td><td>Deletes one customer's data from every Varlin store.</td></tr>
+          <tr><td><code>purge --days 30</code></td><td>Deletes data older than this many days.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="request-modes">Request modes</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Shown as</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+          <tr><td><code>cold</code></td><td>agent</td><td>No live workflow matched. Your agent handled it.</td></tr>
+          <tr><td><code>warm</code></td><td>compiled</td><td>A live workflow handled it with compiled code.</td></tr>
+          <tr><td><code>deopt</code></td><td>handed back</td><td>Compiled code started, then passed the request to your agent.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="workflow-modes">Workflow modes</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>shadow</code></td><td>Being tested beside your agent. Never acts.</td></tr>
+          <tr><td><code>approved</code></td><td>Approved, not serving requests yet.</td></tr>
+          <tr><td><code>active</code></td><td>Serving requests; with a percentage, that share of them.</td></tr>
+          <tr><td><code>disabled</code></td><td>Switched off, by a person or automatically after a spike in hand-backs.</td></tr>
+        </tbody>
+      </table></div>
+      <p><em>stale: recompile</em> means the workflow was built for an older prompt or tool set. Run <code>learn</code>.</p>
+
+      <h2 id="shadow">Shadow results</h2>
+      <dl>
+        <dt>Matched</dt><dd>The code would have done exactly what your agent did.</dd>
+        <dt>Handed back</dt><dd>The code would have passed the request to your agent. Safe.</dd>
+        <dt>Wrong change</dt><dd>The code would have made a different change, or made one a turn early. Blocks going live.</dd>
+        <dt>Made-up figure</dt><dd>The code's reply had a figure found nowhere in the request, tool results, prompt or your agent's reply. Blocks going live.</dd>
+      </dl>
+      <p>To fix a workflow with mismatches, run <code>learn</code>: it rebuilds the code with those conversations as tests.</p>
+
+      <h2 id="savings">Savings and payback</h2>
+      <p>Varlin compares the cost per request of your agent alone with the cost with Varlin, hand-backs included. It shows a result after 30 requests on each side.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>saves money</td><td>Cheaper with Varlin, and the one-time cost is paid back.</td></tr>
+          <tr><td>on track</td><td>Cheaper per request; still paying back the one-time cost.</td></tr>
+          <tr><td>too close to call</td><td>Within the margin of error so far.</td></tr>
+          <tr><td>costs more</td><td>More expensive with Varlin than without.</td></tr>
+          <tr><td>blocked</td><td>Can't go live, for example after a wrong change in shadow.</td></tr>
+          <tr><td>not enough data yet</td><td>Fewer than 30 requests on each side.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Payback</strong> shows a workflow's one-time cost (compiling and testing), the saving per request with a 95% range, and how many more requests it needs to pay that back. Costs count model usage only.</p>
+
+      <h2 id="alerts">Alerts</h2>
+      <p><em>Needs attention</em> lists alerts as <strong>critical</strong>, <strong>serious</strong> or <strong>warning</strong>.</p>
+      <p><strong>Writes with unknown outcome</strong> are changes that raised an error after possibly going through. List them with <code>unknown-writes</code> and check each in the system it touched. Tell us what you find and we'll mark them resolved.</p>
+      <p><strong>Recent changes</strong> lists promotions and switch-offs, marked <em>(automatic)</em> when Varlin did it.</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Symptom</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><td><code>suggest</code> shows nothing</td><td>Fewer than 3 matching requests per workflow so far. Wait for more traffic.</td></tr>
+          <tr><td>A workflow is "not compiled: stays with your agent"</td><td>The code would act differently from your agent; the reasons are listed. Often the agent itself is inconsistent, for example formatting a field two ways.</td></tr>
+          <tr><td>A workflow went stale</td><td>Your prompt or tools changed. Run <code>learn</code>.</td></tr>
+          <tr><td>A workflow has shadow mismatches</td><td>Run <code>learn</code> to rebuild it with those conversations as tests.</td></tr>
+          <tr><td>Many hand-backs, or a workflow switched itself off</td><td>Check <code>status</code> for the reasons. Usually requests changed; run <code>learn</code>.</td></tr>
+          <tr><td>"no write limit is configured for X"</td><td>A tool that changes things needs a limit before going live. Tell us and we'll add it to your setup.</td></tr>
+          <tr><td>Costs show as unavailable</td><td>Prices aren't set, or your agent doesn't report token usage. Tell us.</td></tr>
+          <tr><td>The dashboard says it lost the connection</td><td>Check <code>python -m varlin dashboard</code> is still running, then reload.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Anything else: <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>.</p>
+      <nav class="doc-next" aria-label="Docs pages"><a class="card" href="/docs/"><span>Previous</span>Using Varlin</a></nav>
+    </main>
+  </div>
+
+  <footer class="foot container">
+    <span>&copy; 2026 Varlin, Inc.</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
+      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+      <span class="foot-social"><a href="https://www.linkedin.com/company/varlin-dev" target="_blank" rel="noopener" aria-label="Varlin on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://x.com/varlindev" target="_blank" rel="noopener" aria-label="Varlin on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span>
+    </nav>
+  </footer>
+</div>
+
+<script src="/script.js?v=6"></script>
+<script src="/nav.js?v=4"></script>
+</body>
+</html>
