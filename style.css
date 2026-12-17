@@ -394,4 +394,4 @@ html { scroll-padding-top: 96px; }
   .bar .btn, .filters .btn { width: auto; }
 }
 /* Code in the docs uses the full column, so comments aren't cut off */
-.docs .doc > pre, .docs .doc li pre { max-width: none; font-size: .85rem; }
+.post > pre, .docs .doc > pre, .docs .doc li pre { max-width: none; font-size: .85rem; }
