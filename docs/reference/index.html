@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#080a0f">
 
 <title>Reference | Varlin Docs</title>
-<meta name="description" content="Varlin command line reference, request and workflow modes, shadow results, savings, alerts and the metrics file format.">
+<meta name="description" content="Varlin command line reference, request and workflow modes, shadow results, savings, alerts and the metrics file format and getting help.">
 <link rel="canonical" href="https://varlin.dev/docs/reference/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Varlin">
 <meta property="og:title" content="Reference | Varlin Docs">
-<meta property="og:description" content="Varlin command line reference, request and workflow modes, shadow results, savings, alerts and the metrics file format.">
+<meta property="og:description" content="Varlin command line reference, request and workflow modes, shadow results, savings, alerts and the metrics file format and getting help.">
 <meta property="og:url" content="https://varlin.dev/docs/reference/">
 <meta property="og:image" content="https://varlin.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -94,6 +94,7 @@
           <tr><td><code>history</code></td><td>The audit trail: who changed what, when and why.</td></tr>
           <tr><td><code>economics</code></td><td>Cost and savings per workflow.</td></tr>
           <tr><td><code>metrics --out file.json</code></td><td>Your dashboard's numbers as a file, to share with us.</td></tr>
+          <tr><td><code>diagnose</code></td><td>Writes <code>varlin_diagnose.json</code>: what we need to fix a problem, with no customer data in it. Add <code>--include-code</code> to include compiled code that holds no customer data.</td></tr>
           <tr><td><code>unknown-writes</code></td><td>Changes whose outcome is unknown: check each one by hand.</td></tr>
           <tr><td><code>forget --conversation &lt;id&gt; --request &lt;id&gt;</code></td><td>Deletes one customer's data from every Varlin store.</td></tr>
           <tr><td><code>purge --days 30</code></td><td>Deletes data older than this many days.</td></tr>
@@ -165,7 +166,9 @@
           <tr><td>The dashboard says it lost the connection</td><td>Check <code>python -m varlin dashboard</code> is still running, then reload.</td></tr>
         </tbody>
       </table></div>
-      <p>Anything else: <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>.</p>
+      <h3 id="help">Getting help</h3>
+      <p>Run <code>python -m varlin diagnose --app varlin_setup:vr</code> and send us <code>varlin_diagnose.json</code> with a line on what went wrong: <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>.</p>
+      <p>The file holds your Varlin version and settings, your tools' names and argument types, counts of requests, errors and hand-backs, and the shape of what each tool returns: field names and types, never values. Shadow mismatches show which change and fields differed, with every value replaced by a placeholder. It never holds messages, replies, customer details, your system prompt, keys or database addresses. Open it and read it before you send it.</p>
       <nav class="doc-next" aria-label="Docs pages"><a class="card" href="/docs/"><span>Previous</span>Using Varlin</a></nav>
     </main>
   </div>
