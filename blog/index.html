@@ -14,7 +14,7 @@
 <meta property="og:title" content="Blog | Varlin">
 <meta property="og:description" content="Research, product updates, engineering notes and guides from the Varlin team.">
 <meta property="og:url" content="https://varlin.dev/blog/">
-<meta property="og:image" content="https://varlin.dev/og.png">
+<meta property="og:image" content="https://varlin.dev/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=23">
+<link rel="stylesheet" href="/style.css?v=24">
 </head>
 <body id="top">
 <canvas id="field" aria-hidden="true"></canvas>
@@ -58,6 +58,24 @@
       </div>
     </div>
     <div class="posts">
+      <a class="card post-card" href="/blog/project-updates-test/" data-cat="research">
+        <p class="tag">Research</p>
+        <h2>Four ways to run the same project updates</h2>
+        <p>561 project updates, one pretend hardware company: an AI agent alone, an agent with a supervisor, one-off AI-written code, and Varlin. Cost, speed, accuracy, and what the test doesn't show.</p>
+        <p class="meta"><time datetime="2026-12-30">Dec 30, 2026</time> · 7 min read</p>
+      </a>
+      <a class="card post-card" href="/blog/deterministic-guards/" data-cat="engineering">
+        <p class="tag">Engineering</p>
+        <h2>Deterministic guards vs. “hope it doesn’t hallucinate”</h2>
+        <p>Why teams running refunds, bookings and compliance playbooks want code their engineers can read, diff and approve before it touches real systems.</p>
+        <p class="meta"><time datetime="2026-12-16">Dec 16, 2026</time> · 4 min read</p>
+      </a>
+      <a class="card post-card" href="/blog/agents-vs-workflows/" data-cat="engineering">
+        <p class="tag">Engineering</p>
+        <h2>Agents vs. workflows, and where a compiler fits</h2>
+        <p>A short engineering note: production reliability comes from letting repeated agent behavior graduate into inspectable code, not from choosing agents or workflows.</p>
+        <p class="meta"><time datetime="2026-12-16">Dec 16, 2026</time> · 2 min read</p>
+      </a>
       <a class="card post-card" href="/blog/how-we-tested/" data-cat="research">
         <p class="tag">Research</p>
         <h2>How we tested Varlin</h2>
@@ -74,7 +92,7 @@
       <a href="/privacy/">Privacy Policy</a>
       <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
       <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
-      <span class="foot-social"><a href="https://www.linkedin.com/company/varlin-dev" target="_blank" rel="noopener" aria-label="Varlin on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://x.com/varlindev" target="_blank" rel="noopener" aria-label="Varlin on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span>
+      <span class="foot-social"><a href="https://www.linkedin.com/company/varlindev" target="_blank" rel="noopener" aria-label="Varlin on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://x.com/varlindev" target="_blank" rel="noopener" aria-label="Varlin on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span>
     </nav>
   </footer>
 </div>

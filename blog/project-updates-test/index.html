@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080a0f">
+
+<title>Testing Varlin on Project Updates | Varlin Blog</title>
+<meta name="description" content="561 project updates run four ways: an AI agent alone, an agent with a supervisor, one-off AI-written code, and Varlin. What we ran, the results, and what the test doesn't show.">
+<link rel="canonical" href="https://varlin.dev/blog/project-updates-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Varlin">
+<meta property="og:title" content="Testing Varlin on Project Updates | Varlin Blog">
+<meta property="og:description" content="561 project updates run four ways: an AI agent alone, an agent with a supervisor, one-off AI-written code, and Varlin. What we ran, the results, and what the test doesn't show.">
+<meta property="og:url" content="https://varlin.dev/blog/project-updates-test/">
+<meta property="og:image" content="https://varlin.dev/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=24">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Four ways to run the same project updates",
+  "description": "561 project updates run four ways: an AI agent alone, an agent with a supervisor, one-off AI-written code, and Varlin.",
+  "datePublished": "2026-12-30",
+  "url": "https://varlin.dev/blog/project-updates-test/",
+  "image": "https://varlin.dev/og.png?v=2",
+  "author": { "@type": "Organization", "name": "Varlin" },
+  "publisher": { "@type": "Organization", "name": "Varlin", "logo": "https://varlin.dev/logo.png" }
+}
+</script>
+</head>
+<body id="top">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="nav-wrap container">
+    <nav class="bar" aria-label="Main">
+      <a class="bar-logo" href="/" aria-label="Varlin home">
+        <svg class="mark" viewBox="0 41 308 260" width="30" height="26" fill="#fff" aria-hidden="true"><path d="M263.9 299.0C253.2 297.7 252.7 297.1 247.0 279.1C244.3 270.5 233.5 233.8 223.1 197.5C197.4 108.1 197.4 108.0 195.2 110.6C193.9 111.9 190.7 121.3 185.0 140.4C176.1 169.8 173.4 173.8 152.2 189.2C128.2 206.6 124.0 208.7 124.0 203.1C124.0 199.1 165.4 53.7 167.7 49.8C168.7 48.0 171.1 45.7 173.0 44.5C176.2 42.7 178.2 42.5 196.0 42.5C217.9 42.5 221.0 43.3 223.5 49.3C224.9 52.8 272.0 189.5 293.6 252.8C301.0 274.4 307.0 293.2 307.0 294.5C307.0 295.9 306.1 297.4 304.9 298.0C302.3 299.4 272.7 300.2 263.9 299.0ZM96.0 297.1C89.6 296.2 86.5 294.7 85.0 292.0C82.9 288.0 1.0 51.6 1.0 49.4C1.0 45.0 3.1 44.5 23.4 44.2C55.8 43.6 57.1 44.1 61.9 59.8C63.6 65.1 75.0 104.1 87.4 146.5C99.7 188.9 110.2 224.4 110.6 225.5C112.8 231.7 117.4 232.5 126.5 228.1C134.8 224.2 153.6 211.4 171.9 197.1C187.8 184.8 193.4 181.1 194.6 182.3C195.3 183.0 184.4 205.8 158.5 258.2C142.9 289.6 140.2 293.7 133.1 295.9C128.2 297.3 103.4 298.1 96.0 297.1Z"/></svg>
+      </a>
+      <div class="bar-links" id="bar-links">
+        <a href="/docs/">Docs</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+      </div>
+      <a class="btn primary bar-cta" href="/book/">Book a demo</a>
+      <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="bar-links" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+    <main class="container doc post">
+    <a class="back" href="/blog/">&larr; All posts</a>
+    <p class="tag">Research</p>
+    <h1>Four ways to run the same project updates</h1>
+    <p class="intro">We ran 561 project updates through an AI agent on its own, an agent with a supervisor, code an AI wrote in one go, and Varlin. This was one internal test, run on December 29 and 30, 2026.</p>
+    <p class="meta"><time datetime="2026-12-30">Dec 30, 2026</time> · Varlin team · 7 min read</p>
+
+      <h2>In short</h2>
+      <ul>
+        <li>We built a pretend hardware company with made-up products, suppliers, tasks and documents. No real company data was used.</li>
+        <li>We sent the same 561 project updates to four setups, with the same instructions and the same answer key.</li>
+        <li>Counting every update, Varlin was 36% cheaper than the AI agent on its own and faster on a typical update (3.4&nbsp;s against 4.3&nbsp;s).</li>
+        <li>On the 39% of updates that Varlin's code handled, it was about 270× cheaper and 6× faster.</li>
+        <li>Varlin's code made no wrong changes. Adding a supervisor agent cost 1.8× as much and was slower, with no gain in accuracy.</li>
+        <li>Code written by an AI in one go did about as well as Varlin on this test, but stopped working when the wording changed, and nothing checked it before it ran.</li>
+      </ul>
+
+      <h2>The workflow</h2>
+      <p>The pretend company runs new hardware products through development. After each project meeting, an AI agent reads the notes and makes the follow-up changes. We gave it one update at a time, such as:</p>
+      <ul>
+        <li>Progress on a task, or a task finished</li>
+        <li>A supplier payment to draft</li>
+        <li>A part swapped in the bill of materials (BOM), with its new cost</li>
+        <li>A compliance or spec change to record in a project document</li>
+        <li>A schedule slip, a test result, or a document to share with someone</li>
+      </ul>
+      <p>Some updates should lead to no change at all, like a payment that is on hold or a person the system doesn't know. Those count too.</p>
+
+      <h2>The four setups</h2>
+      <ul>
+        <li><strong>AI agent on its own.</strong> <code>claude-sonnet-5-5</code> with the company's tools and written instructions.</li>
+        <li><strong>Agent with a supervisor.</strong> A <code>claude-sonnet-5-5</code> supervisor reads each update, hands it to a <code>claude-sonnet-5-5</code> worker, reviews the work and can send it back. This is a common way to make agents more reliable.</li>
+        <li><strong>One-off AI-written code.</strong> One <code>claude-opus-5-5</code> call wrote Python for all the update types from 60 example updates and the agent's tool calls. It cost $0.62. Updates the code didn't handle went to the agent. Nothing tested or approved the code before it ran.</li>
+        <li><strong>Varlin.</strong> The same agent, with Varlin in front of it. Varlin's request sorter is <code>claude-haiku-5-5</code> and its code writer is <code>claude-opus-5-5</code>.</li>
+      </ul>
+
+      <h2>How Varlin learned</h2>
+      <p>We generated 960 meetings. Varlin watched the agent on 760 of them, wrote code for the updates it handled the same way each time, replayed each draft on past updates, and ran it next to the agent before it was switched on. The other 200 meetings, with 561 updates between them, were held back for the test and never used for learning.</p>
+      <p>Five workflows passed and were switched on: two for payments, two for progress updates and finished tasks, and one for BOM, compliance and spec changes. Varlin's first draft for schedule slips made 29 wrong changes when replayed on past updates, so it was never switched on, and the agent kept handling slips.</p>
+      <p>To save time, we required 3 clean runs next to the agent before switching code on, and the person running the test approved the code instead of a separate reviewer.</p>
+
+      <h2>How we measured</h2>
+      <ul>
+        <li>Every update ran through every setup, with the company's data reset each time.</li>
+        <li>Speed: the real time each update took, from start to finish.</li>
+        <li>Cost: the AI usage each update needed, priced at Anthropic's list prices (per million tokens in / out: Sonnet $2 / $10, Haiku $0.10 / $0.50, Opus $4 / $20).</li>
+        <li>Right or wrong: an update counts as fully correct only if every expected change was made and nothing else was changed.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">All 561 updates</th><th scope="col">Agent on its own</th><th scope="col">Agent + supervisor</th><th scope="col">One-off AI code</th><th scope="col">Varlin</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cost per update</td><td>$0.0119</td><td>$0.0214</td><td>$0.0070</td><td>$0.0076</td></tr>
+            <tr><td>Typical time (median)</td><td>4.3 s</td><td>8.2 s</td><td>2.9 s</td><td>3.4 s</td></tr>
+            <tr><td>Slowest 5%</td><td>7.7 s</td><td>11.5 s</td><td>7.0 s</td><td>6.7 s</td></tr>
+            <tr><td>Fully correct</td><td>99.8%</td><td>99.1%</td><td>99.8%</td><td>99.6%</td></tr>
+            <tr><td>Handled by code</td><td>0</td><td>0</td><td>235 (42%)</td><td>221 (39%)</td></tr>
+            <tr><td>Wrong changes by code</td><td>none run</td><td>none run</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On the 221 updates Varlin's code handled, the code cost $0.00004 and took 0.6&nbsp;s per update. The agent on its own took $0.011 and 4.0&nbsp;s on the same updates, and the supervisor setup $0.020 and 7.7&nbsp;s.</p>
+      <p>Varlin's 2 imperfect updates were both BOM swaps handled by the agent, not by the code. The agent on its own made the same mistake on one of them, and the supervisor setup also missed the other. With 1 or 2 mistakes in 561, the gap between 99.8% and 99.6% is within the agent's normal run-to-run variation.</p>
+      <p>Updates that Varlin sent to the agent took about half a second longer than with the agent on its own, because Varlin's sorter checks them first.</p>
+
+      <h2>When the wording changes</h2>
+      <p>The test updates were generated from templates, which suits code that copies patterns. So we had <code>claude-haiku-5-5</code> reword 349 of them, keeping every fact, and ran both kinds of code on the new wording.</p>
+      <ul>
+        <li>The one-off AI code handled none of the 349 and passed them all to the agent. Its savings disappeared.</li>
+        <li>Varlin's code handled 11, all correct, and passed the other 338 to the agent.</li>
+        <li>Neither made a wrong change.</li>
+      </ul>
+      <p>Neither copes well with new wording yet. The difference is what happens next: Varlin keeps watching what goes back to the agent and can learn from it, while one-off code stays as written until someone fixes it.</p>
+
+      <h2>Why the one-off code result matters</h2>
+      <p>On clean test data, code written by an AI in one go was as cheap and accurate as Varlin. We only knew it was right because every test update had an answer key. Live work doesn't come with one. Varlin's checks are what tell you the code is safe before it runs: replaying it on past work, running it next to the agent, a person approving the exact code, and switching it off when it hands back too much.</p>
+
+      <h2>What this test doesn't show</h2>
+      <ul>
+        <li>It was one test, on one pretend company, with updates we generated. It wasn't real company data.</li>
+        <li>Updates were sent one at a time. When we sent whole meetings with several updates mixed together, Varlin was not cheaper than the agent on its own ($0.0313 against $0.0304 per meeting).</li>
+        <li>The 270× and 6× numbers only count updates handled by Varlin's code. They leave out updates sent to the agent, the one-time cost of learning, and Varlin's own price.</li>
+        <li>Learning this workload cost about $62 of AI usage across all our attempts, including repeated experiments.</li>
+        <li>We fixed several Varlin bugs found during this test before the final run. The final run used the fixed version.</li>
+        <li>Cost only counts AI usage, not servers or the time spent reviewing code.</li>
+        <li>We only checked the changes made, not the wording of any messages.</li>
+      </ul>
+
+  </main>
+
+
+  <footer class="foot container">
+    <span>&copy; 2026 Varlin, Inc.</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/media/varlin_demo_vid.mp4" target="_blank" rel="noopener">Demo Video</a>
+      <a href="mailto:hello@varlin.dev">hello@varlin.dev</a>
+      <span class="foot-social"><a href="https://www.linkedin.com/company/varlindev" target="_blank" rel="noopener" aria-label="Varlin on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://x.com/varlindev" target="_blank" rel="noopener" aria-label="Varlin on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></span>
+    </nav>
+  </footer>
+</div>
+
+<script src="/script.js?v=6"></script>
+<script src="/nav.js?v=4"></script>
+</body>
+</html>
