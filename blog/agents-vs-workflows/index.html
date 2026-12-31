@@ -30,7 +30,7 @@
   "@type": "BlogPosting",
   "headline": "Agents vs. Workflows, and Where a Compiler Fits",
   "description": "A short engineering note: production reliability comes from letting repeated agent behavior graduate into inspectable code, not from choosing agents or workflows.",
-  "datePublished": "2026-12-16",
+  "datePublished": "2026-12-20",
   "url": "https://varlin.dev/blog/agents-vs-workflows/",
   "image": "https://varlin.dev/og.png?v=2",
   "author": { "@type": "Organization", "name": "Varlin" },
@@ -63,7 +63,7 @@
     <p class="tag">Engineering</p>
     <h1>Agents vs. workflows, and where a compiler fits</h1>
     <p class="intro">A short, opinionated note on why you shouldn’t have to choose between agents and workflows.</p>
-    <p class="meta"><time datetime="2026-12-16">Dec 16, 2026</time> · Varlin team · 2 min read</p>
+    <p class="meta"><time datetime="2026-12-20">Dec 20, 2026</time> · Varlin team · 2 min read</p>
 
       <p>Over the past year, engineering teams have been pushed into an awkward choice:</p>
       <ul>
@@ -87,7 +87,6 @@
       <h2>This is how software already works</h2>
       <p>This isn’t a knock on agents. It’s how mature systems have always been built: explore dynamically, find the hot paths, harden them, and put guards around the things that run at scale. JIT compilers have done it for decades: run everything flexibly, notice what runs over and over, and compile that.</p>
       <p>Reliability in production doesn’t come from replacing workflows with agents, or ripping agents out for rigid scripts. It comes from letting repeated agent behavior graduate into clean, inspectable code, safely, with a person deciding what goes live.</p>
-      <p>For what that code looks like, read <a href="/blog/deterministic-guards/">Deterministic guards vs. “hope it doesn’t hallucinate”</a>. To try it on your agent, <a href="/book/">book a demo</a>.</p>
 
   </main>
 
