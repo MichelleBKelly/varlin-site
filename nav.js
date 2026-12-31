@@ -97,6 +97,11 @@
   if (chips) {
     var cards = document.querySelectorAll(".post-card");
     var empty = document.querySelector(".posts-empty");
+    // Hide filters for categories that have no posts yet.
+    chips.querySelectorAll("button").forEach(function (b) {
+      var c = b.getAttribute("data-cat");
+      if (c !== "all" && !document.querySelector('.post-card[data-cat="' + c + '"]')) b.hidden = true;
+    });
     chips.addEventListener("click", function (e) {
       var btn = e.target.closest("button");
       if (!btn) return;

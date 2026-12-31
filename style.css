@@ -376,9 +376,11 @@ html { scroll-padding-top: 96px; }
 .blog-head .intro { max-width: 52ch; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .filters .btn { padding: 9px 16px; font-size: .95rem; }
+.filters .btn[hidden] { display: none; }
 .filters .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding-block: 32px var(--pad); }
 .post-card { display: flex; flex-direction: column; gap: 10px; min-height: 220px; text-decoration: none; transition: border-color .2s; }
+.post-card[hidden] { display: none; }
 .post-card:hover { border-color: color-mix(in srgb, var(--ink) 38%, transparent); }
 .post-card h2 { font-size: 1.45rem; max-width: none; }
 .post-card p { color: var(--muted); font-size: 1rem; }
