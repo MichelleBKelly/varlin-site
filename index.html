@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 
 <script type="application/ld+json">
 {
@@ -136,7 +136,7 @@
       "name": "Where do the numbers come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One internal test on December 2, 2026, using 300 made-up support chats in a pretend online shop, with real Claude AI models. The 70× and 2× numbers only count routine requests handled by the code. Counting every request, Varlin was 1.84× cheaper. Full details are in the methodology at varlin.dev/blog/how-we-tested."
+        "text": "An internal test on December 29 and 30, 2026, using 561 made-up project updates at a pretend hardware company, with real Claude AI models. The 270× and 6× numbers only count updates handled by Varlin's code. Counting every update, Varlin cut AI cost by 36% and was 21% faster on a typical update. Full details are at varlin.dev/blog/project-updates-test. An earlier test on 300 made-up support chats is at varlin.dev/blog/how-we-tested."
       }
     },
     {
@@ -247,16 +247,19 @@
       <h2>In our test</h2>
       <div class="grid-3">
         <article class="card stat-card">
-          <p class="stat">70×<span>cheaper on routine requests</span></p>
+          <p class="stat">270×<span>cheaper on requests run as code</span></p>
+          <p class="stat-overall">Overall: 36% lower AI cost</p>
         </article>
         <article class="card stat-card">
-          <p class="stat">2×<span>faster on routine requests</span></p>
+          <p class="stat">6×<span>faster on requests run as code</span></p>
+          <p class="stat-overall">Overall: 21% faster on a typical request</p>
         </article>
         <article class="card stat-card">
-          <p class="stat">0<span>wrong actions in 300 test chats</span></p>
+          <p class="stat">0<span>wrong actions from Varlin's code</span></p>
+          <p class="stat-overall">Overall: same accuracy as the agent alone</p>
         </article>
       </div>
-      <p class="footnote">Internal test, Dec 2026, on 300 sample support chats. Counting every request, Varlin was 1.84× cheaper. <a href="/blog/how-we-tested/">How we tested</a></p>
+      <p class="footnote">Internal test, Dec 2026, on 561 synthetic project updates. <a href="/blog/project-updates-test/">How we tested</a></p>
     </section>
 
     <section class="container" id="integrate">
@@ -316,7 +319,7 @@
         </details>
         <details>
           <summary><h3>Where do the numbers come from?</h3></summary>
-          <p>One internal test on December 2, 2026, using 300 made-up support chats in a pretend online shop, with real Claude AI models. The 70× and 2× numbers only count routine requests handled by the code. Counting every request, Varlin was 1.84× cheaper. Full details are in <a href="/blog/how-we-tested/">how we tested</a>.</p>
+          <p>An internal test on December 29 and 30, 2026, using 561 made-up project updates at a pretend hardware company, with real Claude AI models. The 270× and 6× numbers only count updates handled by Varlin's code. Counting every update, Varlin cut AI cost by 36% and was 21% faster on a typical update. Full details are in <a href="/blog/project-updates-test/">our project updates test</a>. An earlier test on 300 support chats is in <a href="/blog/how-we-tested/">how we tested</a>.</p>
         </details>
         <details>
           <summary><h3>Is Varlin ready to use with real customers?</h3></summary>

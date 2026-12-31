@@ -134,6 +134,7 @@ h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.0
 .stat { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
 .stat span { display: block; margin-top: 8px; font-size: 1.1rem; font-weight: 400; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .ctx { font-size: .92rem; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.stat-overall { margin-top: 4px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); font-size: .95rem; color: var(--muted); }
 .footnote { margin-top: 28px; max-width: 78ch; font-size: .9rem; color: var(--muted); }
 
 /* Book a call */
